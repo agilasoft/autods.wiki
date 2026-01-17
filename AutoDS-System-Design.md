@@ -38,18 +38,17 @@ Handles basic vehicle repairs and maintenance services including Preventive Main
 - Service Date
 - Expected Completion Date
 - Technician Group (Link: Technician Group)
-- Total Labor Cost
-- Total Parts Cost
-- Total Service Cost
+- Total Service Items Amount
+- Total Parts Amount
+- Total Sundry Items Amount
 - Grand Total
 
 **Child Tables**:
 - Diagnostics (Table: GR Order Diagnostics)
 - Pre-Repair Inspection (Table: GR Order Pre-Repair Inspection)
 - Service Items (Table: GR Order Service Items) - Labor/Service charges
-- Spareparts (Table: GR Order Spareparts) - Parts consumption
-- Customer Bill Items (Table: GR Customer Bill Items)
-- Insurance Bill Items (Table: GR Insurance Bill Items)
+- Parts (Table: GR Order Parts) - Parts consumption (including all parts)
+- Sundry Items (Table: GR Order Sundry Items) - Other charges
 
 **Workflow**:
 1. Create order → Draft
@@ -116,13 +115,15 @@ Handles basic vehicle repairs and maintenance services including Preventive Main
 - Amount
 - Bill Type (Select: Customer/Insurance/Warranty)
 - Bill To (Link: Customer)
+- Description (Text)
 
-#### 8. GR Order Spareparts
-**Purpose**: Parts consumed in repair
+#### 8. GR Order Parts
+**Purpose**: Parts consumed in repair (includes all parts - mechanical parts, body parts, paint materials, etc.)
 
 **Key Fields**:
 - Item (Link: Item)
 - Item Name
+- Item Type (Select: Mechanical Part, Body Part, Paint Material, Other)
 - Qty
 - UOM
 - Rate
@@ -131,20 +132,41 @@ Handles basic vehicle repairs and maintenance services including Preventive Main
 - Bill To (Link: Customer)
 - Warehouse
 - Serial No / Batch No (if applicable)
+- Color Code (for paint materials)
+- Paint Type (Select: Base, Clear, Primer, etc. - for paint materials only)
+- Description (Text)
 
-#### 9. General Repair Settings
+#### 9. GR Order Sundry Items
+**Purpose**: Other charges (miscellaneous items, fees, etc.)
+
+**Key Fields**:
+- Item (Link: Item)
+- Item Name
+- Description (Text)
+- Qty
+- UOM
+- Rate
+- Amount
+- Bill Type (Select: Customer/Insurance/Warranty)
+- Bill To (Link: Customer)
+
+#### 10. General Repair Settings
 **Purpose**: Module-level settings
 
 **Key Fields**:
 - Default Service Warehouse
+- Default Parts Warehouse
 - Default Service Cost Center
+- Default Parts Cost Center
 - Default Service Income Account
 - Default Service Expense Account
+- Default Parts Income Account
+- Default Parts Expense Account
 - Naming Series for General Repair Order
 - Auto-create Delivery Note
 - Auto-create Sales Invoice
 
-#### 10. Diagnostic Item
+#### 11. Diagnostic Item
 **Purpose**: Standard diagnostic procedures
 
 **Key Fields**:
@@ -153,7 +175,7 @@ Handles basic vehicle repairs and maintenance services including Preventive Main
 - Default Duration
 - Default Rate
 
-#### 11. Inspection Item
+#### 12. Inspection Item
 **Purpose**: Standard inspection checklist items
 
 **Key Fields**:
@@ -201,21 +223,17 @@ Manages body repair operations including paint work, panel replacement, dent rep
 - Paint Shop Manager
 - Insurance Claim No
 - Insurance Company (Link: Customer - Insurance)
-- Total Labor Cost
-- Total Parts Cost
-- Total Paint Cost
-- Total Service Cost
+- Total Service Items Amount
+- Total Parts Amount
+- Total Sundry Items Amount
 - Grand Total
 
 **Child Tables**:
 - Diagnostics (Table: BR Order Diagnostics)
 - Pre-Repair Inspection (Table: BR Order Pre-Repair Inspection)
-- Body Work Items (Table: BR Order Body Work Items) - Body work labor
-- Paint Work Items (Table: BR Order Paint Work Items) - Paint labor
-- Body Parts (Table: BR Order Body Parts) - Body parts consumption
-- Paint Materials (Table: BR Order Paint Materials) - Paint materials
-- Customer Bill Items (Table: BR Customer Bill Items)
-- Insurance Bill Items (Table: BR Insurance Bill Items)
+- Service Items (Table: BR Order Service Items) - Labor/Service charges (body work, paint work, etc.)
+- Parts (Table: BR Order Parts) - Parts consumption (body parts, paint materials, etc.)
+- Sundry Items (Table: BR Order Sundry Items) - Other charges
 - Photos (Table: BR Order Photos) - Before/After photos
 
 #### 2. Body Repair Type
@@ -227,38 +245,30 @@ Manages body repair operations including paint work, panel replacement, dent rep
 - Default Labor Rate
 - Default Duration
 
-#### 3. BR Order Body Work Items
-**Purpose**: Body work labor charges
+#### 3. BR Order Service Items
+**Purpose**: Labor/service charges (body work, paint work, etc.)
 
 **Key Fields**:
-- Body Work Item (Link: Item)
-- Body Work Type (Link: Body Work Type)
-- Technician
+- Service Item (Link: Item)
+- Service Category (Link: Service Category)
+- Service Type (Select: Body Work, Paint Work, Other)
+- Body Work Type (Link: Body Work Type - if Service Type is Body Work)
+- Paint Work Type (Link: Paint Work Type - if Service Type is Paint Work)
+- Technician/Painter
 - Hours
 - Rate
 - Amount
 - Bill Type (Select: Customer/Insurance/Warranty)
 - Bill To (Link: Customer)
+- Description (Text)
 
-#### 4. BR Order Paint Work Items
-**Purpose**: Paint work labor charges
-
-**Key Fields**:
-- Paint Work Item (Link: Item)
-- Paint Work Type (Link: Paint Work Type)
-- Painter
-- Hours
-- Rate
-- Amount
-- Bill Type (Select: Customer/Insurance/Warranty)
-- Bill To (Link: Customer)
-
-#### 5. BR Order Body Parts
-**Purpose**: Body parts consumed
+#### 4. BR Order Parts
+**Purpose**: Parts consumed in body repair (includes body parts, paint materials, etc.)
 
 **Key Fields**:
 - Item (Link: Item)
 - Item Name
+- Item Type (Select: Body Part, Paint Material, Mechanical Part, Other)
 - Qty
 - UOM
 - Rate
@@ -267,25 +277,25 @@ Manages body repair operations including paint work, panel replacement, dent rep
 - Bill To (Link: Customer)
 - Warehouse
 - Serial No / Batch No (if applicable)
+- Color Code (for paint materials)
+- Paint Type (Select: Base, Clear, Primer, etc. - for paint materials only)
+- Description (Text)
 
-#### 6. BR Order Paint Materials
-**Purpose**: Paint materials consumed
+#### 5. BR Order Sundry Items
+**Purpose**: Other charges (miscellaneous items, fees, etc.)
 
 **Key Fields**:
 - Item (Link: Item)
 - Item Name
+- Description (Text)
 - Qty
 - UOM
 - Rate
 - Amount
-- Color Code
-- Paint Type (Select: Base, Clear, Primer, etc.)
 - Bill Type (Select: Customer/Insurance/Warranty)
 - Bill To (Link: Customer)
-- Warehouse
-- Serial No / Batch No (if applicable)
 
-#### 7. BR Order Photos
+#### 6. BR Order Photos
 **Purpose**: Before/after photos
 
 **Key Fields**:
@@ -295,7 +305,7 @@ Manages body repair operations including paint work, panel replacement, dent rep
 - Taken Date
 - Taken By
 
-#### 8. Body Work Type
+#### 7. Body Work Type
 **Purpose**: Types of body work (e.g., Panel Replacement, Dent Repair)
 
 **Key Fields**:
@@ -304,7 +314,7 @@ Manages body repair operations including paint work, panel replacement, dent rep
 - Default Labor Rate
 - Default Duration
 
-#### 9. Paint Work Type
+#### 8. Paint Work Type
 **Purpose**: Types of paint work (e.g., Full Paint, Spot Paint, Clear Coat)
 
 **Key Fields**:
@@ -313,25 +323,27 @@ Manages body repair operations including paint work, panel replacement, dent rep
 - Default Labor Rate
 - Default Duration
 
-#### 10. Body Repair Settings
+#### 9. Body Repair Settings
 **Purpose**: Module-level settings
 
 **Key Fields**:
-- Default Body Shop Warehouse
-- Default Paint Shop Warehouse
-- Default Body Shop Cost Center
-- Default Paint Shop Cost Center
-- Default Body Shop Income Account
-- Default Paint Shop Expense Account
+- Default Service Warehouse
+- Default Parts Warehouse
+- Default Service Cost Center
+- Default Parts Cost Center
+- Default Service Income Account
+- Default Service Expense Account
+- Default Parts Income Account
+- Default Parts Expense Account
 - Naming Series for Body Repair Order
 - Auto-create Delivery Note
 - Auto-create Sales Invoice
 
 ### Integration Points
-- **Stock Entry**: For parts and paint materials consumption
+- **Stock Entry**: For parts consumption (Material Issue) - includes body parts and paint materials
 - **Sales Invoice**: For customer billing
-- **Delivery Note**: For parts delivery
-- **Purchase Invoice**: For insurance claims
+- **Delivery Note**: For parts delivery (if applicable)
+- **Purchase Invoice**: For insurance claims (if applicable)
 
 ---
 
