@@ -1,13 +1,12 @@
-# AutoDS - Automotive Dealership Management System Design
-
 ## Overview
 
-AutoDS is an ERPNext-based application for managing automotive dealership operations. The system is organized into four main modules:
+AutoDS is an ERPNext-based application for managing automotive dealership operations. The system is organized into five main modules:
 
 1. **General Repair** - Basic repairs and maintenance services (PMS, routine servicing)
 2. **Body Repair** - Body repairs, paint work, and related services
 3. **Vehicle Sales** - Vehicle sales, configuration, editions, models, accessories, and serial number-based costing
 4. **Spareparts** - Inventory management with parts supersession functionality
+5. **Sales and Pricing** - Pricing management, sales quotations, insurance management, and pricing strategies
 
 ---
 
@@ -748,6 +747,431 @@ Manages spare parts inventory with enhanced functionality including parts supers
 
 ---
 
+## Module 5: Sales and Pricing
+
+### Purpose
+Manages pricing strategies, sales quotations, insurance operations, and pricing rules across all dealership operations (vehicles, parts, services).
+
+### Key Features
+- Comprehensive pricing management
+- Sales quotation management (vehicles, parts, services)
+- Insurance company and policy management
+- Insurance claim processing
+- Pricing rules and strategies
+- Customer-specific pricing
+- Promotional pricing and discounts
+- Price list management
+- Multi-currency pricing support
+
+### Core DocTypes
+
+#### 1. Sales Quotation
+**Purpose**: Unified sales quotation for vehicles, parts, and services
+
+**Key Fields**:
+- Customer (Link: Customer)
+- Quotation Date
+- Valid Until
+- Quotation Type (Select: Vehicle, Parts, Service, Combined)
+- Currency
+- Price List (Link: Price List)
+- Status (Draft, Submitted, Accepted, Rejected, Expired, Lost)
+- Sales Person
+- Territory
+- Items (Table: Sales Quotation Item)
+- Pricing Rules Applied (Table: Applied Pricing Rules)
+- Discounts (Table: Quotation Discounts)
+- Payment Terms (Table: Payment Schedule)
+- Insurance Details (Table: Quotation Insurance)
+- Subtotal
+- Total Discount
+- Total Tax
+- Grand Total
+- Terms and Conditions (Text Editor)
+
+**Child Tables**:
+- Items (Table: Sales Quotation Item)
+- Applied Pricing Rules (Table: Applied Pricing Rules)
+- Discounts (Table: Quotation Discounts)
+- Payment Terms (Table: Payment Schedule)
+- Insurance Details (Table: Quotation Insurance)
+
+**Note**: This extends ERPNext's Quotation with automotive-specific features.
+
+#### 2. Sales Quotation Item
+**Purpose**: Items in sales quotation (vehicles, parts, or services)
+
+**Key Fields**:
+- Item Type (Select: Vehicle, Part, Service, Accessory)
+- Item (Link: Item)
+- Item Name
+- Description
+- Vehicle Item (Link: Vehicle Item - if Item Type is Vehicle)
+- Qty
+- UOM
+- Rate
+- Discount Percentage
+- Discount Amount
+- Amount
+- Price List Rate
+- Margin Type (Select: Percentage, Amount)
+- Margin Rate or Amount
+- Net Rate
+- Net Amount
+- Warehouse (for stock items)
+- Delivery Date
+- Serial No / Batch No (if applicable)
+
+#### 3. Pricing Strategy
+**Purpose**: Defines pricing strategies for different scenarios
+
+**Key Fields**:
+- Strategy Code
+- Strategy Name
+- Description
+- Strategy Type (Select: Standard, Promotional, Volume, Customer-Specific, Seasonal)
+- Valid From
+- Valid To
+- Priority (higher priority strategies are applied first)
+- Applicable To (Select: Vehicles, Parts, Services, All)
+- Conditions (Table: Pricing Conditions)
+- Pricing Rules (Table: Pricing Rules)
+- Status (Select: Active, Inactive)
+
+#### 4. Pricing Rule
+**Purpose**: Defines specific pricing rules within a strategy
+
+**Key Fields**:
+- Rule Code
+- Rule Name
+- Pricing Strategy (Link: Pricing Strategy)
+- Rule Type (Select: Discount, Markup, Fixed Price, Percentage)
+- Applicable To (Select: Item, Item Group, Brand, Vehicle Make, Vehicle Model, Customer, Customer Group, Territory)
+- Applicable Item (Link: Item - if Applicable To is Item)
+- Applicable Item Group (Link: Item Group)
+- Applicable Brand (Link: Brand)
+- Applicable Vehicle Make (Link: Vehicle Make)
+- Applicable Vehicle Model (Link: Vehicle Model)
+- Applicable Customer (Link: Customer)
+- Applicable Customer Group (Link: Customer Group)
+- Applicable Territory (Link: Territory)
+- Min Qty (for volume discounts)
+- Max Qty (for volume discounts)
+- Discount Type (Select: Percentage, Amount)
+- Discount Percentage
+- Discount Amount
+- Rate (for fixed price)
+- Priority
+- Status (Select: Active, Inactive)
+
+#### 5. Insurance Company
+**Purpose**: Insurance companies that provide coverage
+
+**Key Fields**:
+- Company Code
+- Company Name
+- Customer (Link: Customer - if insurance company is also a customer)
+- Contact Person
+- Email
+- Phone
+- Address
+- Tax ID
+- License Number
+- Insurance Types (Table: Insurance Types Offered)
+- Claims Processing Email
+- Claims Processing Phone
+- Payment Terms
+- Status (Select: Active, Inactive)
+
+#### 6. Insurance Types Offered
+**Purpose**: Types of insurance offered by insurance company
+
+**Key Fields**:
+- Insurance Type (Select: Comprehensive, Third Party, Collision, Theft, Fire, etc.)
+- Coverage Description
+- Default Coverage Amount
+- Default Premium Rate
+
+#### 7. Insurance Policy
+**Purpose**: Insurance policies for vehicles
+
+**Key Fields**:
+- Policy Number
+- Insurance Company (Link: Insurance Company)
+- Customer (Link: Customer)
+- Vehicle (Link: Vehicle Item)
+- Policy Type (Select: Comprehensive, Third Party, Collision, Theft, Fire, etc.)
+- Policy Start Date
+- Policy End Date
+- Coverage Amount
+- Premium Amount
+- Premium Payment Frequency (Select: Monthly, Quarterly, Annually)
+- Premium Due Dates (Table: Premium Schedule)
+- Deductible Amount
+- Status (Select: Active, Expired, Cancelled, Claimed)
+- Renewal Date
+- Auto Renewal (Check)
+- Notes (Text)
+
+#### 8. Premium Schedule
+**Purpose**: Premium payment schedule
+
+**Key Fields**:
+- Due Date
+- Premium Amount
+- Paid Amount
+- Payment Date
+- Payment Reference
+- Status (Select: Due, Paid, Overdue)
+
+#### 9. Insurance Claim
+**Purpose**: Insurance claims for repairs
+
+**Key Fields**:
+- Claim Number
+- Insurance Company (Link: Insurance Company)
+- Policy (Link: Insurance Policy)
+- Customer (Link: Customer)
+- Vehicle (Link: Vehicle Item)
+- Claim Date
+- Incident Date
+- Incident Description (Text)
+- Claim Type (Select: Repair, Theft, Fire, Accident, etc.)
+- Claim Amount
+- Approved Amount
+- Deductible Amount
+- Net Claim Amount
+- Status (Select: Draft, Submitted, Under Review, Approved, Rejected, Paid)
+- Related Repair Order (Link: General Repair Order or Body Repair Order)
+- Documents (Table: Claim Documents)
+- Approval Date
+- Payment Date
+- Payment Reference
+- Rejection Reason (Text)
+
+#### 10. Claim Documents
+**Purpose**: Documents related to insurance claim
+
+**Key Fields**:
+- Document Type (Select: Police Report, Estimate, Photos, Invoice, etc.)
+- Document Name
+- Document (Attach)
+- Upload Date
+- Uploaded By
+
+#### 11. Price List
+**Purpose**: Price lists for different markets/customers (extends ERPNext Price List)
+
+**Key Fields**:
+- Price List Name
+- Currency
+- Buying (Check) - if this is a buying price list
+- Selling (Check) - if this is a selling price list
+- Valid From
+- Valid To
+- Price List Items (Table: Price List Item)
+- Applicable To (Select: All, Customer, Customer Group, Territory, Vehicle Make, Vehicle Model)
+- Applicable Customer (Link: Customer)
+- Applicable Customer Group (Link: Customer Group)
+- Applicable Territory (Link: Territory)
+- Applicable Vehicle Make (Link: Vehicle Make)
+- Applicable Vehicle Model (Link: Vehicle Model)
+- Status (Select: Active, Inactive)
+
+**Note**: This extends ERPNext's Price List with automotive-specific fields.
+
+#### 12. Price List Item
+**Purpose**: Items in price list (extends ERPNext Item Price)
+
+**Key Fields**:
+- Item (Link: Item)
+- Item Name
+- Item Group (Link: Item Group)
+- Brand (Link: Brand)
+- Vehicle Make (Link: Vehicle Make - if item is vehicle-specific)
+- Vehicle Model (Link: Vehicle Model - if item is vehicle-specific)
+- UOM
+- Rate
+- Valid From
+- Valid To
+- Min Qty (for volume pricing)
+- Max Qty (for volume pricing)
+- Customer (Link: Customer - for customer-specific pricing)
+- Priority
+
+#### 13. Promotional Pricing
+**Purpose**: Promotional pricing and discounts
+
+**Key Fields**:
+- Promotion Code
+- Promotion Name
+- Description
+- Promotion Type (Select: Discount, Buy X Get Y, Bundle, Cashback)
+- Valid From
+- Valid To
+- Applicable Items (Table: Promotional Items)
+- Discount Type (Select: Percentage, Amount)
+- Discount Percentage
+- Discount Amount
+- Min Purchase Amount
+- Max Discount Amount
+- Usage Limit (per customer)
+- Total Usage Limit
+- Current Usage Count
+- Status (Select: Active, Inactive, Expired)
+- Terms and Conditions (Text Editor)
+
+#### 14. Promotional Items
+**Purpose**: Items included in promotion
+
+**Key Fields**:
+- Item (Link: Item)
+- Item Group (Link: Item Group)
+- Brand (Link: Brand)
+- Vehicle Make (Link: Vehicle Make)
+- Vehicle Model (Link: Vehicle Model)
+- Discount Type (Select: Percentage, Amount)
+- Discount Percentage
+- Discount Amount
+
+#### 15. Customer Pricing Agreement
+**Purpose**: Special pricing agreements with customers
+
+**Key Fields**:
+- Agreement Number
+- Customer (Link: Customer)
+- Agreement Date
+- Valid From
+- Valid To
+- Agreement Type (Select: Fixed Price, Discount, Volume Based, Tiered)
+- Items (Table: Customer Pricing Items)
+- Terms and Conditions (Text Editor)
+- Status (Select: Active, Expired, Cancelled)
+- Auto Renewal (Check)
+
+#### 16. Customer Pricing Items
+**Purpose**: Items covered in customer pricing agreement
+
+**Key Fields**:
+- Item (Link: Item)
+- Item Group (Link: Item Group)
+- Brand (Link: Brand)
+- Vehicle Make (Link: Vehicle Make)
+- Vehicle Model (Link: Vehicle Model)
+- Pricing Type (Select: Fixed Price, Discount Percentage, Discount Amount)
+- Fixed Rate
+- Discount Percentage
+- Discount Amount
+- Min Qty
+- Max Qty
+
+#### 17. Quotation Insurance
+**Purpose**: Insurance details in quotation
+
+**Key Fields**:
+- Insurance Type (Select: Comprehensive, Third Party, etc.)
+- Insurance Company (Link: Insurance Company)
+- Coverage Amount
+- Premium Amount
+- Policy Term (years)
+- Is Included (Check) - if insurance is included in quotation
+- Notes (Text)
+
+#### 18. Applied Pricing Rules
+**Purpose**: Pricing rules applied to quotation
+
+**Key Fields**:
+- Pricing Rule (Link: Pricing Rule)
+- Rule Name
+- Applied Discount Type
+- Applied Discount Percentage
+- Applied Discount Amount
+- Applied Rate
+- Original Rate
+- Final Rate
+
+#### 19. Quotation Discounts
+**Purpose**: Discounts applied to quotation
+
+**Key Fields**:
+- Discount Type (Select: Percentage, Amount, Promotional Code)
+- Discount Percentage
+- Discount Amount
+- Promotional Code (Link: Promotional Pricing)
+- Discount Reason
+- Applied On (Select: Grand Total, Item, Item Group)
+
+#### 20. Sales and Pricing Settings
+**Purpose**: Module-level settings
+
+**Key Fields**:
+- Default Price List
+- Default Currency
+- Default Quotation Validity (days)
+- Auto-apply Pricing Rules (Check)
+- Require Pricing Rule Approval (Check)
+- Default Insurance Company
+- Insurance Claim Approval Workflow
+- Enable Promotional Pricing (Check)
+- Enable Customer Pricing Agreements (Check)
+- Naming Series for Sales Quotation
+- Naming Series for Insurance Policy
+- Naming Series for Insurance Claim
+- Naming Series for Promotional Pricing
+- Naming Series for Customer Pricing Agreement
+
+### Business Logic
+
+#### Pricing Rule Application:
+1. System evaluates pricing rules in priority order
+2. Rules are filtered based on:
+   - Applicable To (Item, Item Group, Brand, Vehicle, Customer, etc.)
+   - Valid dates
+   - Quantity ranges
+   - Customer groups/territories
+3. Highest priority matching rule is applied
+4. Multiple rules can be applied if configured
+5. Final price is calculated after all rules
+
+#### Insurance Claim Workflow:
+1. Create claim from repair order
+2. Submit claim to insurance company
+3. Insurance company reviews and approves/rejects
+4. If approved, payment is processed
+5. Claim status is updated throughout the process
+
+#### Sales Quotation Workflow:
+1. Create quotation with items (vehicles/parts/services)
+2. System applies pricing rules automatically
+3. Add discounts if applicable
+4. Add insurance if required
+5. Submit quotation to customer
+6. Customer accepts/rejects
+7. If accepted, convert to Sales Order
+
+### Integration Points
+- **ERPNext Quotation**: Base quotation functionality
+- **ERPNext Price List**: Base price list functionality
+- **ERPNext Item Price**: Base item pricing
+- **Sales Order**: Convert quotation to order
+- **Sales Invoice**: For billing
+- **General Repair Order**: For insurance claims
+- **Body Repair Order**: For insurance claims
+- **Vehicle Sales**: For vehicle quotations
+- **Customer**: For customer-specific pricing
+
+### Reports
+- Sales Quotation Report (by status, customer, item type)
+- Pricing Rule Effectiveness Report
+- Insurance Claims Report (by company, status, amount)
+- Insurance Policy Expiry Report
+- Promotional Pricing Usage Report
+- Customer Pricing Agreement Report
+- Price Comparison Report (across price lists)
+- Quotation Conversion Rate Report
+
+---
+
 ## Common/Shared DocTypes
 
 ### 1. Vehicle Item (Shared)
@@ -809,6 +1233,10 @@ autods/
 │   ├── doctype/
 │   ├── module_onboarding/
 │   └── workspace/
+├── sales_and_pricing/
+│   ├── doctype/
+│   ├── module_onboarding/
+│   └── workspace/
 └── autods/  # Shared doctypes
     └── doctype/
 ```
@@ -825,6 +1253,10 @@ autods/
 - Supersession lookup API
 - Vehicle cost calculation API
 - Parts availability check
+- Pricing rule calculation API
+- Insurance claim submission API
+- Quotation generation API
+- Promotional code validation API
 
 ### 6. Reports
 - Vehicle Sales Report (by make/model/variant)
@@ -833,6 +1265,14 @@ autods/
 - Parts Inventory Report (with compatibility)
 - Vehicle Cost Analysis Report
 - Parts Supersession Report
+- Sales Quotation Report (by status, customer, item type)
+- Pricing Rule Effectiveness Report
+- Insurance Claims Report (by company, status, amount)
+- Insurance Policy Expiry Report
+- Promotional Pricing Usage Report
+- Customer Pricing Agreement Report
+- Price Comparison Report (across price lists)
+- Quotation Conversion Rate Report
 
 ---
 
@@ -843,9 +1283,11 @@ autods/
 - **Body Repair Manager**: Full access to Body Repair module
 - **Vehicle Sales Manager**: Full access to Vehicle Sales module
 - **Spareparts Manager**: Full access to Spareparts module
+- **Sales and Pricing Manager**: Full access to Sales and Pricing module
 - **Service Advisor**: Create and manage repair orders
 - **Technician**: View assigned work, update status
 - **Sales Executive**: Create quotations and sales orders
+- **Insurance Coordinator**: Manage insurance policies and claims
 
 ### Permission Rules
 - Technicians can only view/edit their assigned orders
@@ -875,8 +1317,9 @@ autods/
 2. Create Body Repair module from scratch
 3. Enhance Vehicle Sales with new features
 4. Add Spareparts module with supersession
-5. Migrate existing data with proper mapping
-6. Update all references and links
+5. Create Sales and Pricing module with pricing and insurance management
+6. Migrate existing data with proper mapping
+7. Update all references and links
 
 ### Data Migration Steps
 1. Export existing data
@@ -890,7 +1333,7 @@ autods/
 
 ## Conclusion
 
-This design provides a comprehensive framework for rebuilding the AutoDS application with four distinct modules. Each module is designed to be independent yet integrated, following ERPNext best practices and leveraging ERPNext's built-in functionality while adding automotive-specific features.
+This design provides a comprehensive framework for rebuilding the AutoDS application with five distinct modules. Each module is designed to be independent yet integrated, following ERPNext best practices and leveraging ERPNext's built-in functionality while adding automotive-specific features.
 
 The design emphasizes:
 - Clear module boundaries
