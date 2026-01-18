@@ -1,21 +1,101 @@
-## Overview
+## Table of Contents
 
-AutoDS is an ERPNext-based application for managing automotive dealership operations. The system is organized into five main modules:
-
-1. **General Repair** - Basic repairs and maintenance services (PMS, routine servicing)
-2. **Body Repair** - Body repairs, paint work, and related services
-3. **Vehicle Sales** - Vehicle sales, configuration, editions, models, accessories, and serial number-based costing
-4. **Spareparts** - Inventory management with parts supersession functionality
-5. **Sales and Pricing** - Pricing management, sales quotations, insurance management, and pricing strategies
+1. [Introduction](#introduction)
+2. [Getting Started](#getting-started)
+3. [General Repair Module](#general-repair-module)
+4. [Body Repair Module](#body-repair-module)
+5. [Vehicle Sales Module](#vehicle-sales-module)
+6. [Spareparts Module](#spareparts-module)
+7. [Sales and Pricing Module](#sales-and-pricing-module)
+8. [Common Workflows](#common-workflows)
+9. [Tips and Best Practices](#tips-and-best-practices)
+10. [Troubleshooting](#troubleshooting)
 
 ---
 
-## Module 1: General Repair
+## Introduction
 
-### Purpose
-Handles basic vehicle repairs and maintenance services including Preventive Maintenance Service (PMS), routine servicing, and general mechanical repairs.
+### What is AutoDS?
+
+AutoDS (Automotive Dealership System) is a comprehensive ERPNext-based application designed specifically for managing automotive dealership operations. It helps you manage vehicle sales, repairs, spare parts inventory, and pricing strategies all in one integrated system.
+
+### Key Benefits
+
+- **Unified Management**: Manage all dealership operations from a single platform
+- **Efficient Workflows**: Streamlined processes for repairs, sales, and inventory
+- **Accurate Tracking**: Serial number-based vehicle costing and parts supersession tracking
+- **Flexible Pricing**: Advanced pricing strategies and rules
+- **Insurance Integration**: Manage insurance claims and policies
+- **Comprehensive Reporting**: Track performance across all operations
+
+### System Modules
+
+AutoDS is organized into five main modules:
+
+1. **General Repair** - Basic repairs and maintenance services (PMS, routine servicing)
+2. **Body Repair** - Body repairs, paint work, and related services
+3. **Vehicle Sales** - Vehicle sales, configuration, editions, models, and accessories
+4. **Spareparts** - Inventory management with parts supersession functionality
+5. **Sales and Pricing** - Pricing management, sales quotations, and insurance management
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Before using AutoDS, ensure you have:
+
+- ERPNext installed and configured
+- User account with appropriate permissions
+- Basic understanding of ERPNext navigation
+
+### Initial Setup
+
+1. **Access AutoDS Modules**
+   - Log in to your ERPNext instance
+   - Navigate to the AutoDS modules from the main menu
+   - Each module appears as a separate section in the sidebar
+
+2. **Configure Settings**
+   - Start by configuring module-specific settings:
+     - General Repair Settings
+     - Body Repair Settings
+     - Vehicle Sales Settings
+     - Spareparts Settings
+     - Sales and Pricing Settings
+
+3. **Set Up Master Data**
+   - Create master data records before processing transactions:
+     - Vehicle Makes, Models, Variants, and Editions
+     - Service Categories and Repair Concerns
+     - Technician Groups
+     - Parts and Items
+     - Insurance Companies
+
+### User Roles and Permissions
+
+Common roles in AutoDS:
+
+- **Service Advisor**: Creates and manages repair orders
+- **Technician**: Views job cards and updates work status
+- **Sales Executive**: Creates quotations and sales orders
+- **Parts Manager**: Manages spare parts inventory
+- **Service Manager**: Oversees all service operations
+- **Administrator**: Full system access
+
+Contact your system administrator to assign appropriate roles.
+
+---
+
+## General Repair Module
+
+### Overview
+
+The General Repair module handles basic vehicle repairs and maintenance services including Preventive Maintenance Service (PMS), routine servicing, and general mechanical repairs.
 
 ### Key Features
+
 - Service order management
 - Diagnostic and inspection workflows
 - Technician assignment and management
@@ -23,748 +103,484 @@ Handles basic vehicle repairs and maintenance services including Preventive Main
 - Integration with spareparts for parts consumption
 - Customer billing (Customer/Insurance/Warranty)
 
-### Core DocTypes
+### Creating a General Repair Order
 
-#### 1. General Repair Order
-**Purpose**: Main document for managing general repair jobs
+1. **Navigate to General Repair Order**
+   - Go to **General Repair** module
+   - Click on **General Repair Order**
+   - Click **New**
 
-**Key Fields**:
-- Customer (Link: Customer)
-- Vehicle (Link: Vehicle Item or Vehicle)
-- Service Advisor
-- Service Category (Link: Service Category)
-- Repair Concern (Link: Repair Concern)
-- Status (Draft, In Progress, Completed, Cancelled)
-- Service Date
-- Expected Completion Date
-- Technician Group (Link: Technician Group)
-- Total Service Items Amount
-- Total Parts Amount
-- Total Sundry Items Amount
-- Grand Total
+2. **Enter Basic Information**
+   - **Customer**: Select the customer
+   - **Vehicle Unit**: Select the vehicle
+   - **Repair Date**: Enter the service date
+   - **Plate No**: Vehicle plate number
+   - **Vehicle ID No**: Vehicle identification number
+   - **Odometer**: Current odometer reading
+   - **Repair Type**: Select the type of repair
 
-**Child Tables**:
-- Diagnostics (Table: GR Order Diagnostics)
-- Pre-Repair Inspection (Table: GR Order Pre-Repair Inspection)
-- Service Items (Table: GR Order Service Items) - Labor/Service charges
-- Parts (Table: GR Order Parts) - Parts consumption (including all parts)
-- Sundry Items (Table: GR Order Sundry Items) - Other charges
+3. **Add Diagnostics**
+   - Go to the **Diagnostics** tab
+   - Click **Add Row**
+   - Select **Diagnostic Item**
+   - Enter findings and recommendations
+   - Assign a technician if needed
 
-**Workflow**:
-1. Create order → Draft
-2. Add diagnostics/inspections → In Progress
-3. Add services and parts → In Progress
-4. Complete work → Completed
-5. Generate invoices (Customer/Insurance/Warranty)
+4. **Perform Pre-Repair Inspection**
+   - Go to the **Pre-Repair Inspection** tab
+   - Review inspection items
+   - Mark condition (Good, Fair, Poor, N/A)
+   - Add notes and images as needed
 
-#### 2. Service Category
-**Purpose**: Categorize services (e.g., PMS, Oil Change, Brake Service)
+5. **Add Service Items**
+   - Go to the **Service Items** tab
+   - Click **Add Row**
+   - Select **Service Item** and **Service Category**
+   - Enter **Hours** and **Rate**
+   - Select **Bill Type** (Customer/Insurance/Warranty)
+   - Amount is calculated automatically
 
-**Key Fields**:
-- Code
-- Description
-- Service Type
-- Default Labor Rate
-- Default Duration (hours)
+6. **Add Parts**
+   - Go to the **Parts** tab
+   - Click **Add Row**
+   - Select **Item**
+   - Enter **Quantity** and **Rate**
+   - Select **Warehouse** and **Bill Type**
+   - For paint materials, enter **Color Code** and **Paint Type**
 
-#### 3. Repair Concern
-**Purpose**: Standard repair concerns/complaints
+7. **Add Sundry Items** (if applicable)
+   - Go to the **Sundry Items** tab
+   - Add miscellaneous charges
+   - Enter quantity, rate, and bill type
 
-**Key Fields**:
-- Code
-- Description
-- Diagnostic (Link: Repair Diagnostic)
-- Is General Repair (Check)
+8. **Review Totals**
+   - System automatically calculates:
+     - Total Service Items Amount
+     - Total Parts Amount
+     - Total Sundry Items Amount
+     - Grand Total
 
-#### 4. Technician Group
-**Purpose**: Group technicians for assignment
+9. **Save and Submit**
+   - Click **Save** to save as draft
+   - Click **Submit** to finalize the order
+   - Once submitted, parts consumption is recorded via Stock Entry
 
-**Key Fields**:
-- Group Name
-- Technicians (Table: Technician Assignment)
-- Default Labor Rate
+### Creating Job Cards
 
-#### 5. GR Order Diagnostics
-**Purpose**: Diagnostic items performed
+Job Cards help track individual work assignments:
 
-**Key Fields**:
-- Diagnostic Item (Link: Diagnostic Item)
-- Technician
-- Status
-- Findings (Text)
-- Recommendations (Text)
+1. From a General Repair Order, click **Create Job Card**
+2. The system creates a Job Card linked to the repair order
+3. Assign technicians and work areas
+4. Update work details and status as work progresses
 
-#### 6. GR Order Pre-Repair Inspection
-**Purpose**: Pre-repair inspection checklist
+### Creating Gate Passes
 
-**Key Fields**:
-- Inspection Item (Link: Inspection Item)
-- Condition (Select: Good, Fair, Poor, N/A)
-- Notes (Text)
-- Images (Attach)
+Gate Passes track vehicle entry and exit:
 
-#### 7. GR Order Service Items
-**Purpose**: Labor/service charges
+1. From a General Repair Order, click **Create Gate Pass**
+2. Select **Gate Pass Type** (Entry, Exit, or Both)
+3. The system creates a Gate Pass document
+4. Use this to track vehicle movements
 
-**Key Fields**:
-- Service Item (Link: Item)
-- Service Category (Link: Service Category)
-- Technician
-- Hours
-- Rate
-- Amount
-- Bill Type (Select: Customer/Insurance/Warranty)
-- Bill To (Link: Customer)
-- Description (Text)
+### Billing
 
-#### 8. GR Order Parts
-**Purpose**: Parts consumed in repair (includes all parts - mechanical parts, body parts, paint materials, etc.)
+After completing the repair:
 
-**Key Fields**:
-- Item (Link: Item)
-- Item Name
-- Item Type (Select: Mechanical Part, Body Part, Paint Material, Other)
-- Qty
-- UOM
-- Rate
-- Amount
-- Bill Type (Select: Customer/Insurance/Warranty)
-- Bill To (Link: Customer)
-- Warehouse
-- Serial No / Batch No (if applicable)
-- Color Code (for paint materials)
-- Paint Type (Select: Base, Clear, Primer, etc. - for paint materials only)
-- Description (Text)
+1. **Customer Billing**
+   - Create Sales Invoice from the repair order
+   - System includes all service items, parts, and sundry items
+   - Select items based on Bill Type
 
-#### 9. GR Order Sundry Items
-**Purpose**: Other charges (miscellaneous items, fees, etc.)
+2. **Insurance Billing**
+   - For insurance claims, create separate invoices
+   - Link to insurance company and policy
+   - Include claim documents
 
-**Key Fields**:
-- Item (Link: Item)
-- Item Name
-- Description (Text)
-- Qty
-- UOM
-- Rate
-- Amount
-- Bill Type (Select: Customer/Insurance/Warranty)
-- Bill To (Link: Customer)
+3. **Warranty Billing**
+   - For warranty work, create Purchase Invoice
+   - Link to warranty provider
 
-#### 10. General Repair Settings
-**Purpose**: Module-level settings
+### Master Data Setup
 
-**Key Fields**:
-- Default Service Warehouse
-- Default Parts Warehouse
-- Default Service Cost Center
-- Default Parts Cost Center
-- Default Service Income Account
-- Default Service Expense Account
-- Default Parts Income Account
-- Default Parts Expense Account
-- Naming Series for General Repair Order
-- Auto-create Delivery Note
-- Auto-create Sales Invoice
+#### Service Category
 
-#### 11. Diagnostic Item
-**Purpose**: Standard diagnostic procedures
+1. Go to **Service Category**
+2. Enter:
+   - **Code**: Unique identifier
+   - **Description**: Service category name
+   - **Service Type**: Type of service
+   - **Default Labor Rate**: Standard rate
+   - **Default Duration**: Expected hours
 
-**Key Fields**:
-- Code
-- Description
-- Default Duration
-- Default Rate
+#### Repair Concern
 
-#### 12. Inspection Item
-**Purpose**: Standard inspection checklist items
+1. Go to **Repair Concern**
+2. Enter:
+   - **Code**: Unique identifier
+   - **Description**: Concern description
+   - **Diagnostic**: Link to diagnostic procedure
+   - **Is General Repair**: Check if applicable
 
-**Key Fields**:
-- Code
-- Description
-- Category (Select: Exterior, Interior, Engine, Electrical, etc.)
+#### Technician Group
 
-### Integration Points
-- **Stock Entry**: For parts consumption (Material Issue)
-- **Sales Invoice**: For customer billing
-- **Delivery Note**: For parts delivery (if applicable)
-- **Purchase Invoice**: For warranty claims (if applicable)
+1. Go to **Technician Group**
+2. Enter:
+   - **Group Name**: Name of the group
+   - **Technicians**: Add technicians to the group
+   - **Default Labor Rate**: Standard rate for the group
 
 ---
 
-## Module 2: Body Repair
+## Body Repair Module
 
-### Purpose
-Manages body repair operations including paint work, panel replacement, dent repair, and related body shop services.
+### Overview
+
+The Body Repair module manages body repair operations including paint work, panel replacement, dent repair, and related body shop services.
 
 ### Key Features
+
 - Body repair order management
-- Paint job tracking
-- Panel replacement management
-- Body shop workflow
-- Integration with spareparts for body parts
-- Insurance claim handling
-- Before/after photo documentation
+- Paint work tracking
+- Photo documentation (before/after/during)
+- Body parts and paint materials consumption
+- Insurance claim integration
 
-### Core DocTypes
+### Creating a Body Repair Order
 
-#### 1. Body Repair Order
-**Purpose**: Main document for managing body repair jobs
+1. **Navigate to Body Repair Order**
+   - Go to **Body Repair** module
+   - Click on **Body Repair Order**
+   - Click **New**
 
-**Key Fields**:
-- Customer (Link: Customer)
-- Vehicle (Link: Vehicle Item or Vehicle)
-- Service Advisor
-- Repair Type (Link: Body Repair Type)
-- Repair Concern (Link: Repair Concern - filtered for body repair)
-- Status (Draft, In Progress, Paint, Completed, Cancelled)
-- Service Date
-- Expected Completion Date
-- Body Shop Manager
-- Paint Shop Manager
-- Insurance Claim No
-- Insurance Company (Link: Customer - Insurance)
-- Total Service Items Amount
-- Total Parts Amount
-- Total Sundry Items Amount
-- Grand Total
+2. **Enter Basic Information**
+   - **Customer**: Select the customer
+   - **Vehicle Unit**: Select the vehicle
+   - **Repair Date**: Enter the service date
+   - **Body Repair Type**: Select type of body repair
+   - **Expected Completion Date**: When work will be finished
 
-**Child Tables**:
-- Diagnostics (Table: BR Order Diagnostics)
-- Pre-Repair Inspection (Table: BR Order Pre-Repair Inspection)
-- Service Items (Table: BR Order Service Items) - Labor/Service charges (body work, paint work, etc.)
-- Parts (Table: BR Order Parts) - Parts consumption (body parts, paint materials, etc.)
-- Sundry Items (Table: BR Order Sundry Items) - Other charges
-- Photos (Table: BR Order Photos) - Before/After photos
+3. **Add Body Work Items**
+   - Go to the **Body Work** tab
+   - Add body work types (Panel Replacement, Dent Repair, etc.)
+   - Enter labor hours and rates
 
-#### 2. Body Repair Type
-**Purpose**: Types of body repairs
+4. **Add Paint Work Items**
+   - Go to the **Paint Work** tab
+   - Add paint work types (Full Paint, Spot Paint, etc.)
+   - Enter labor hours and rates
 
-**Key Fields**:
-- Code
-- Description
-- Default Labor Rate
-- Default Duration
+5. **Add Parts**
+   - Go to the **Parts** tab
+   - Add body parts, paint materials, and other parts
+   - For paint materials, specify:
+     - **Color Code**
+     - **Paint Type** (Base, Clear, Primer, etc.)
 
-#### 3. BR Order Service Items
-**Purpose**: Labor/service charges (body work, paint work, etc.)
+6. **Add Service Items**
+   - Go to the **Service Items** tab
+   - Add additional labor charges
 
-**Key Fields**:
-- Service Item (Link: Item)
-- Service Category (Link: Service Category)
-- Service Type (Select: Body Work, Paint Work, Other)
-- Body Work Type (Link: Body Work Type - if Service Type is Body Work)
-- Paint Work Type (Link: Paint Work Type - if Service Type is Paint Work)
-- Technician/Painter
-- Hours
-- Rate
-- Amount
-- Bill Type (Select: Customer/Insurance/Warranty)
-- Bill To (Link: Customer)
-- Description (Text)
+7. **Add Sundry Items** (if applicable)
+   - Go to the **Sundry Items** tab
+   - Add miscellaneous charges
 
-#### 4. BR Order Parts
-**Purpose**: Parts consumed in body repair (includes body parts, paint materials, etc.)
+8. **Document with Photos**
+   - Go to the **Photos** tab
+   - Add photos with:
+     - **Photo Type** (Before, After, During)
+     - **Description**
+     - **Image** attachment
+     - **Taken Date** and **Taken By**
 
-**Key Fields**:
-- Item (Link: Item)
-- Item Name
-- Item Type (Select: Body Part, Paint Material, Mechanical Part, Other)
-- Qty
-- UOM
-- Rate
-- Amount
-- Bill Type (Select: Customer/Insurance/Warranty)
-- Bill To (Link: Customer)
-- Warehouse
-- Serial No / Batch No (if applicable)
-- Color Code (for paint materials)
-- Paint Type (Select: Base, Clear, Primer, etc. - for paint materials only)
-- Description (Text)
+9. **Save and Submit**
+   - Review totals
+   - Save and submit the order
 
-#### 5. BR Order Sundry Items
-**Purpose**: Other charges (miscellaneous items, fees, etc.)
+### Master Data Setup
 
-**Key Fields**:
-- Item (Link: Item)
-- Item Name
-- Description (Text)
-- Qty
-- UOM
-- Rate
-- Amount
-- Bill Type (Select: Customer/Insurance/Warranty)
-- Bill To (Link: Customer)
+#### Body Repair Type
 
-#### 6. BR Order Photos
-**Purpose**: Before/after photos
+1. Go to **Body Repair Type**
+2. Enter code, description, and default settings
 
-**Key Fields**:
-- Photo Type (Select: Before, After, During)
-- Description
-- Image (Attach)
-- Taken Date
-- Taken By
+#### Body Work Type
 
-#### 7. Body Work Type
-**Purpose**: Types of body work (e.g., Panel Replacement, Dent Repair)
+1. Go to **Body Work Type**
+2. Enter:
+   - **Code**: Unique identifier
+   - **Description**: Type of body work
+   - **Default Labor Rate**: Standard rate
+   - **Default Duration**: Expected hours
 
-**Key Fields**:
-- Code
-- Description
-- Default Labor Rate
-- Default Duration
+#### Paint Work Type
 
-#### 8. Paint Work Type
-**Purpose**: Types of paint work (e.g., Full Paint, Spot Paint, Clear Coat)
-
-**Key Fields**:
-- Code
-- Description
-- Default Labor Rate
-- Default Duration
-
-#### 9. Body Repair Settings
-**Purpose**: Module-level settings
-
-**Key Fields**:
-- Default Service Warehouse
-- Default Parts Warehouse
-- Default Service Cost Center
-- Default Parts Cost Center
-- Default Service Income Account
-- Default Service Expense Account
-- Default Parts Income Account
-- Default Parts Expense Account
-- Naming Series for Body Repair Order
-- Auto-create Delivery Note
-- Auto-create Sales Invoice
-
-### Integration Points
-- **Stock Entry**: For parts consumption (Material Issue) - includes body parts and paint materials
-- **Sales Invoice**: For customer billing
-- **Delivery Note**: For parts delivery (if applicable)
-- **Purchase Invoice**: For insurance claims (if applicable)
+1. Go to **Paint Work Type**
+2. Enter:
+   - **Code**: Unique identifier
+   - **Description**: Type of paint work
+   - **Default Labor Rate**: Standard rate
+   - **Default Duration**: Expected hours
 
 ---
 
-## Module 3: Vehicle Sales
+## Vehicle Sales Module
 
-### Purpose
-Manages vehicle sales operations including vehicle configuration, editions, models, accessories, and serial number-based costing.
+### Overview
+
+The Vehicle Sales module manages vehicle sales operations including vehicle configuration, editions, models, accessories, and serial number-based costing.
 
 ### Key Features
+
 - Vehicle master data (Make, Model, Variant, Edition)
 - Vehicle configuration and pricing
 - Accessory management
 - Sales quotation and order management
-- Serial number-based costing (using ERPNext stock costing)
+- Serial number-based costing
 - Vehicle delivery management
 - Trade-in vehicle handling
 
-### Core DocTypes
+### Setting Up Vehicle Master Data
 
-#### 1. Vehicle Make
-**Purpose**: Vehicle manufacturer (e.g., Toyota, Honda, Ford)
+#### Vehicle Make
 
-**Key Fields**:
-- Make Code
-- Make Name
-- Description
-- Country of Origin
-- Logo (Attach)
+1. Go to **Vehicle Make**
+2. Enter:
+   - **Make Code**: Unique code (e.g., "TOY")
+   - **Make Name**: Manufacturer name (e.g., "Toyota")
+   - **Description**: Additional details
+   - **Country of Origin**: Manufacturing country
 
-#### 2. Vehicle Model
-**Purpose**: Vehicle model (e.g., Camry, Accord, F-150)
+#### Vehicle Model
 
-**Key Fields**:
-- Model Code
-- Model Name
-- Make (Link: Vehicle Make)
-- Description
-- Year Introduced
-- Year Discontinued
-- Image (Attach)
+1. Go to **Vehicle Model**
+2. Enter:
+   - **Model Code**: Unique code
+   - **Model Name**: Model name (e.g., "Camry")
+   - **Vehicle Make**: Link to Vehicle Make
+   - **Description**: Additional details
 
-#### 3. Vehicle Variant
-**Purpose**: Vehicle variant/trim level
+#### Vehicle Variant
 
-**Key Fields**:
-- Variant Code
-- Variant Name
-- Model (Link: Vehicle Model)
-- Description
-- Engine Capacity
-- Transmission Type (Link: Transmission Type)
-- Drive Type (Link: Drive Type)
-- Fuel Type (Link: Fuel Type)
-- Body Type (Link: Body Type)
-- Base Price
-- Image (Attach)
+1. Go to **Vehicle Variant**
+2. Enter:
+   - **Variant Code**: Unique code
+   - **Variant Name**: Variant name
+   - **Vehicle Model**: Link to Vehicle Model
+   - **Engine Capacity**: Engine size
+   - **Transmission Type**: Link to Transmission Type
+   - **Drive Type**: Link to Drive Type
+   - **Fuel Type**: Link to Fuel Type
+   - **Body Type**: Link to Body Type
 
-#### 4. Vehicle Edition
-**Purpose**: Special editions or configurations
+#### Vehicle Edition
 
-**Key Fields**:
-- Edition Code
-- Edition Name
-- Variant (Link: Vehicle Variant)
-- Description
-- Edition Year
-- Price Premium (over base variant)
-- Features (Table: Edition Features)
-- Image (Attach)
+1. Go to **Vehicle Edition**
+2. Enter:
+   - **Edition Code**: Unique code
+   - **Edition Name**: Edition name (e.g., "LE", "XLE")
+   - **Vehicle Variant**: Link to Vehicle Variant
+   - **Base Price**: Starting price
+   - **Edition Premium**: Additional cost for this edition
+   - **Features**: Add edition-specific features
 
-#### 5. Vehicle Item
-**Purpose**: Specific vehicle unit with serial number
+### Creating Vehicle Items
 
-**Key Fields**:
-- Code (Serial Number / VIN)
-- Description
-- Item (Link: Item - Stock Item with Serial No)
-- Make (Link: Vehicle Make)
-- Model (Link: Vehicle Model)
-- Variant (Link: Vehicle Variant)
-- Edition (Link: Vehicle Edition)
-- Year Model
-- Color
-- Engine Number
-- Chassis Number
-- Transmission Type (Link: Transmission Type)
-- Drive Type (Link: Drive Type)
-- Fuel Type (Link: Fuel Type)
-- Body Type (Link: Body Type)
-- Purchase Date
-- Purchase Price
-- Current Cost (from Stock Ledger - Serial No based)
-- Warehouse
-- Status (Select: Available, Reserved, Sold, In Service)
-- Specifications (Text Editor)
+Vehicle Items represent individual vehicles in inventory:
 
-**Note**: Costing is tracked per serial number using ERPNext's stock costing mechanism. The `current_cost` field should be calculated from Stock Ledger Entry for the specific serial number.
+1. Go to **Vehicle Item**
+2. Enter:
+   - **Vehicle Make**: Select make
+   - **Vehicle Model**: Select model
+   - **Vehicle Variant**: Select variant
+   - **Vehicle Edition**: Select edition
+   - **Serial Number**: Unique VIN/chassis number
+   - **Color**: Vehicle color
+   - **Year**: Model year
+   - **Purchase Price**: Cost price
+   - **Selling Price**: List price
+3. Save the record
+4. System creates corresponding Item and Serial Number records
 
-#### 6. Vehicle Accessory
-**Purpose**: Accessories that can be added to vehicles
+### Managing Vehicle Accessories
 
-**Key Fields**:
-- Accessory Code
-- Accessory Name
-- Item (Link: Item)
-- Category (Select: Interior, Exterior, Performance, Safety, etc.)
-- Compatible Models (Table: Compatible Vehicle Models)
-- Default Price
-- Installation Cost
-- Image (Attach)
+1. Go to **Vehicle Accessory**
+2. Enter:
+   - **Accessory Code**: Unique code
+   - **Accessory Name**: Accessory name
+   - **Item**: Link to Item master
+   - **Category**: Interior, Exterior, Performance, Safety, etc.
+   - **Compatible Models**: Add compatible vehicle models
+   - **Default Price**: Standard price
+   - **Installation Cost**: Cost to install
+3. Save the record
 
-#### 7. Vehicle Quotation
-**Purpose**: Sales quotation for vehicles
+### Creating Vehicle Quotations
 
-**Key Fields**:
-- Customer (Link: Customer)
-- Quotation Date
-- Valid Until
-- Vehicle Item (Link: Vehicle Item)
-- Base Price
-- Edition Premium
-- Accessories (Table: Vehicle Quotation Accessories)
-- Trade-in Vehicle (Link: Vehicle Item - optional)
-- Trade-in Value
-- Discount Amount
-- Total Amount
-- Status (Draft, Submitted, Accepted, Rejected, Expired)
+1. **Navigate to Vehicle Quotation**
+   - Go to **Vehicle Sales** module
+   - Click on **Vehicle Quotation**
+   - Click **New**
 
-**Child Tables**:
-- Accessories (Table: Vehicle Quotation Accessories)
-- Payment Terms (Table: Payment Schedule)
+2. **Enter Customer Information**
+   - **Customer**: Select customer
+   - **Quotation Date**: Today's date
+   - **Valid Until**: Quotation expiry date
 
-#### 8. Vehicle Quotation Accessories
-**Purpose**: Accessories in quotation
+3. **Select Vehicle**
+   - **Vehicle Item**: Select from available vehicles
+   - System displays:
+     - Base Price
+     - Edition Premium
+     - Vehicle details
 
-**Key Fields**:
-- Accessory (Link: Vehicle Accessory)
-- Item (Link: Item)
-- Qty
-- Rate
-- Installation Cost
-- Amount
+4. **Add Accessories** (optional)
+   - Go to **Accessories** tab
+   - Click **Add Row**
+   - Select **Accessory**
+   - System fills Item, Rate, and Installation Cost
+   - Adjust quantities as needed
 
-#### 9. Vehicle Sales Order
-**Purpose**: Sales order for vehicles (extends ERPNext Sales Order)
+5. **Add Trade-in** (optional)
+   - **Trade-in Vehicle**: Select customer's trade-in vehicle
+   - **Trade-in Value**: Enter appraised value
+   - System deducts from total
 
-**Key Fields**:
-- Customer (Link: Customer)
-- Vehicle Item (Link: Vehicle Item)
-- Serial No (from Vehicle Item)
-- Base Price
-- Edition Premium
-- Accessories (Table: Vehicle Sales Order Accessories)
-- Trade-in Vehicle (Link: Vehicle Item - optional)
-- Trade-in Value
-- Discount Amount
-- Total Amount
-- Delivery Date
-- Delivery Warehouse
-- Status
+6. **Apply Discounts** (if applicable)
+   - Enter **Discount Amount**
+   - System recalculates total
 
-**Note**: This should integrate with ERPNext Sales Order. The serial number from Vehicle Item should be used for costing.
+7. **Review Totals**
+   - System calculates:
+     - Base Price
+     - Edition Premium
+     - Accessories Total
+     - Trade-in Value
+     - Discount Amount
+     - **Total Amount**
 
-**Child Tables**:
-- Accessories (Table: Vehicle Sales Order Accessories)
-- Payment Terms (Table: Payment Schedule)
+8. **Save and Submit**
+   - Save as draft or submit
+   - Submit to send to customer
 
-#### 10. Vehicle Sales Order Accessories
-**Purpose**: Accessories in sales order
+### Converting Quotation to Sales Order
 
-**Key Fields**:
-- Accessory (Link: Vehicle Accessory)
-- Item (Link: Item)
-- Qty
-- Rate
-- Installation Cost
-- Amount
-- Warehouse
-- Serial No / Batch No (if applicable)
+1. Open the submitted Vehicle Quotation
+2. Click **Create Sales Order**
+3. System creates Vehicle Sales Order with all details
+4. Review and submit the Sales Order
 
-#### 11. Vehicle Delivery
-**Purpose**: Vehicle delivery document
+### Vehicle Delivery
 
-**Key Fields**:
-- Sales Order (Link: Vehicle Sales Order)
-- Customer (Link: Customer)
-- Vehicle Item (Link: Vehicle Item)
-- Serial No
-- Delivery Date
-- Delivery Address
-- Delivery Person
-- Odometer Reading
-- Delivery Checklist (Table: Vehicle Delivery Checklist)
-- Customer Signature (Attach)
-- Status (Draft, Delivered, Cancelled)
+1. **Navigate to Vehicle Delivery**
+   - Go to **Vehicle Sales** module
+   - Click on **Vehicle Delivery**
+   - Click **New**
 
-#### 12. Vehicle Delivery Checklist
-**Purpose**: Pre-delivery inspection checklist
+2. **Link to Sales Order**
+   - **Sales Order**: Select the Vehicle Sales Order
+   - System auto-fills customer and vehicle details
 
-**Key Fields**:
-- Checklist Item (Link: Delivery Checklist Item)
-- Status (Select: OK, Not OK, N/A)
-- Notes (Text)
+3. **Complete Delivery Checklist**
+   - Go to **Delivery Checklist** tab
+   - Review all checklist items
+   - Mark items as completed
+   - Add notes if needed
 
-#### 13. Delivery Checklist Item
-**Purpose**: Standard delivery checklist items
+4. **Enter Delivery Details**
+   - **Delivery Date**: Actual delivery date
+   - **Delivery Warehouse**: Location
+   - **Delivery Person**: Who delivered the vehicle
 
-**Key Fields**:
-- Code
-- Description
-- Category (Select: Documentation, Vehicle Condition, Accessories, etc.)
-
-#### 14. Vehicle Sales Settings
-**Purpose**: Module-level settings
-
-**Key Fields**:
-- Default Vehicle Warehouse
-- Default Vehicle Cost Center
-- Default Vehicle Income Account
-- Default Accessory Warehouse
-- Default Accessory Cost Center
-- Default Accessory Income Account
-- Naming Series for Vehicle Quotation
-- Naming Series for Vehicle Sales Order
-- Naming Series for Vehicle Delivery
-- Auto-create Delivery Note
-- Auto-create Sales Invoice
-
-### Costing Mechanism
-
-**Serial Number-Based Costing**:
-- Each Vehicle Item has a unique serial number (VIN/Chassis Number)
-- Costing is tracked using ERPNext's Stock Ledger Entry per serial number
-- When a vehicle is purchased (via Purchase Receipt), the cost is recorded against the serial number
-- The `current_cost` in Vehicle Item should be calculated from:
-  ```python
-  # Get latest valuation rate for serial number from Stock Ledger Entry
-  current_cost = get_valuation_rate_for_serial_no(serial_no, warehouse)
-  ```
-- When vehicle is sold, the cost from Stock Ledger Entry is used for COGS calculation
-- Integration with ERPNext's serial number costing ensures accurate inventory valuation
-
-### Integration Points
-- **Sales Order**: Base document for vehicle sales
-- **Sales Invoice**: For billing
-- **Delivery Note**: For vehicle delivery
-- **Stock Entry**: For vehicle receipt and transfer
-- **Purchase Receipt**: For vehicle purchase
-- **Stock Ledger Entry**: For serial number-based costing
+5. **Save and Submit**
+   - Complete the delivery process
+   - System updates vehicle status
 
 ---
 
-## Module 4: Spareparts
+## Spareparts Module
 
-### Purpose
-Manages spare parts inventory with enhanced functionality including parts supersession (replacement/alternative parts management).
+### Overview
+
+The Spareparts module manages inventory with advanced features including parts supersession and vehicle compatibility tracking.
 
 ### Key Features
-- Standard ERPNext inventory management
-- Parts supersession management
-- Alternative parts tracking
-- Parts compatibility
-- Supplier part number mapping
-- Parts pricing and costing
 
-### Core DocTypes
+- Parts inventory management
+- Parts supersession (replacement parts)
+- Vehicle compatibility tracking
+- Parts pricing management
+- Integration with repair orders
 
-#### 1. Parts Supersession
-**Purpose**: Manages parts supersession (when one part replaces another)
+### Parts Supersession
 
-**Key Fields**:
-- Original Part (Link: Item) - The part being superseded
-- Superseded Part (Link: Item) - The replacement part
-- Supersession Type (Select: Direct Replacement, Upgrade, Downgrade, Alternative)
-- Effective Date - When supersession becomes effective
-- End Date - When supersession ends (if applicable)
-- Supersession Reason (Text)
-- Compatibility Notes (Text)
-- Is Two-Way (Check) - If both parts can replace each other
-- Status (Select: Active, Inactive)
+Parts Supersession tracks when one part replaces another:
 
-**Business Rules**:
-- When a superseded part is ordered, system should suggest the superseding part
-- Historical records should be maintained
-- Two-way supersession allows either part to replace the other
+1. **Navigate to Parts Supersession**
+   - Go to **Spareparts** module
+   - Click on **Parts Supersession**
+   - Click **New**
 
-#### 2. Parts Compatibility
-**Purpose**: Defines which parts are compatible with which vehicles
+2. **Enter Supersession Details**
+   - **Original Part**: The part being replaced
+   - **Superseding Part**: The replacement part
+   - **Supersession Type**: One-way or Two-way
+   - **Effective Date**: When supersession takes effect
+   - **Reason**: Why the part was superseded
 
-**Key Fields**:
-- Part (Link: Item)
-- Vehicle Make (Link: Vehicle Make)
-- Vehicle Model (Link: Vehicle Model)
-- Vehicle Variant (Link: Vehicle Variant - optional)
-- Year From
-- Year To
-- Notes (Text)
+3. **Save the Record**
+   - System maintains historical data
+   - New orders for original part will suggest superseded part
 
-#### 3. Parts Supersession History
-**Purpose**: Historical record of parts supersession
+### Parts Compatibility
 
-**Key Fields**:
-- Original Part (Link: Item)
-- Superseded Part (Link: Item)
-- Supersession Date
-- Supersession Type
-- Reason
-- Changed By
-- Status
+Track which parts are compatible with which vehicles:
 
-#### 4. Supplier Part Number
-**Purpose**: Maps supplier part numbers to items (extends ERPNext Item Supplier)
+1. **Navigate to Parts Compatibility**
+   - Go to **Spareparts** module
+   - Click on **Parts Compatibility**
+   - Click **New**
 
-**Key Fields**:
-- Item (Link: Item)
-- Supplier (Link: Supplier)
-- Supplier Part Number
-- Supplier Part Description
-- Is Primary (Check) - Primary supplier for this part
-- Lead Time (days)
-- Minimum Order Quantity
-- Last Purchase Rate
+2. **Enter Compatibility Details**
+   - **Item**: The part
+   - **Vehicle Make**: Compatible make (optional)
+   - **Vehicle Model**: Compatible model (optional)
+   - **Vehicle Variant**: Compatible variant (optional)
+   - **Notes**: Additional compatibility information
 
-**Note**: This extends ERPNext's Item Supplier table with additional fields.
+3. **Save the Record**
+   - System uses this when selecting parts in repair orders
+   - Filters parts based on vehicle make/model
 
-#### 5. Parts Pricing
-**Purpose**: Manages pricing for spare parts (extends ERPNext Item Price)
+### Using Parts in Repair Orders
 
-**Key Fields**:
-- Item (Link: Item)
-- Price List (Link: Price List)
-- Rate
-- Valid From
-- Valid To
-- Customer (Link: Customer - optional, for customer-specific pricing)
-- Vehicle Make (Link: Vehicle Make - optional, for make-specific pricing)
-- Vehicle Model (Link: Vehicle Model - optional, for model-specific pricing)
+When adding parts to a General Repair Order or Body Repair Order:
 
-#### 6. Parts Category
-**Purpose**: Categorizes spare parts
+1. System automatically filters parts based on:
+   - Vehicle compatibility
+   - Parts supersession (suggests superseded parts)
+   - Warehouse availability
 
-**Key Fields**:
-- Category Code
-- Category Name
-- Parent Category (Link: Parts Category)
-- Description
-- Default Warehouse
-- Default Cost Center
-
-#### 7. Spareparts Settings
-**Purpose**: Module-level settings
-
-**Key Fields**:
-- Default Spareparts Warehouse
-- Default Spareparts Cost Center
-- Default Spareparts Income Account
-- Default Spareparts Expense Account
-- Enable Parts Supersession
-- Auto-suggest Superseded Parts
-- Require Supersession Approval (Check)
-- Naming Series for Parts Supersession
-
-### Integration with ERPNext Inventory
-
-**Standard Features Used**:
-- Item Master (with custom fields for vehicle compatibility)
-- Stock Entry (for inventory movements)
-- Purchase Receipt (for parts purchase)
-- Delivery Note (for parts delivery)
-- Sales Invoice (for parts sales)
-- Stock Ledger Entry (for inventory valuation)
-- Bin (for warehouse stock levels)
-- Serial No / Batch No (for tracked items)
-
-**Enhanced Features**:
-- Parts Supersession workflow
-- Vehicle compatibility checking
-- Alternative parts suggestion
-- Supplier part number mapping
-
-### Business Logic
-
-#### Parts Supersession Workflow:
-1. When a part is marked as superseded:
-   - System creates a Parts Supersession record
-   - Historical sales/usage data is preserved
-   - New orders for original part suggest superseded part
-
-2. When ordering a superseded part:
-   - System shows warning/notification
+2. If you select a superseded part:
+   - System shows warning
    - Suggests the superseding part
    - Allows override if needed
 
-3. Two-way supersession:
-   - Either part can replace the other
-   - System maintains bidirectional relationship
-
-#### Vehicle Compatibility:
-- When selecting parts for a repair order:
-  - System filters parts based on vehicle make/model
-  - Shows only compatible parts
-  - Warns if incompatible part is selected
-
-### Integration Points
-- **Item**: Base item master (with custom fields)
-- **Item Alternative**: ERPNext's alternative items (can be used alongside supersession)
-- **Stock Entry**: For inventory movements
-- **Purchase Receipt**: For parts purchase
-- **Sales Invoice**: For parts sales
-- **Delivery Note**: For parts delivery
-- **General Repair Order**: For parts consumption in repairs
-- **Body Repair Order**: For parts consumption in body repairs
+3. System tracks:
+   - Parts consumption
+   - Inventory levels
+   - Cost of parts used
 
 ---
 
-## Module 5: Sales and Pricing
+## Sales and Pricing Module
 
-### Purpose
-Manages pricing strategies, sales quotations, insurance operations, and pricing rules across all dealership operations (vehicles, parts, services).
+### Overview
+
+The Sales and Pricing module manages pricing strategies, sales quotations, insurance operations, and pricing rules across all dealership operations.
 
 ### Key Features
+
 - Comprehensive pricing management
 - Sales quotation management (vehicles, parts, services)
 - Insurance company and policy management
@@ -772,586 +588,443 @@ Manages pricing strategies, sales quotations, insurance operations, and pricing 
 - Pricing rules and strategies
 - Customer-specific pricing
 - Promotional pricing and discounts
-- Price list management
-- Multi-currency pricing support
 
-### Core DocTypes
+### Setting Up Insurance Companies
 
-#### 1. Sales Quotation
-**Purpose**: Unified sales quotation for vehicles, parts, and services
+1. **Navigate to Insurance Company**
+   - Go to **Sales and Pricing** module
+   - Click on **Insurance Company**
+   - Click **New**
 
-**Key Fields**:
-- Customer (Link: Customer)
-- Quotation Date
-- Valid Until
-- Quotation Type (Select: Vehicle, Parts, Service, Combined)
-- Currency
-- Price List (Link: Price List)
-- Status (Draft, Submitted, Accepted, Rejected, Expired, Lost)
-- Sales Person
-- Territory
-- Items (Table: Sales Quotation Item)
-- Pricing Rules Applied (Table: Applied Pricing Rules)
-- Discounts (Table: Quotation Discounts)
-- Payment Terms (Table: Payment Schedule)
-- Insurance Details (Table: Quotation Insurance)
-- Subtotal
-- Total Discount
-- Total Tax
-- Grand Total
-- Terms and Conditions (Text Editor)
+2. **Enter Company Details**
+   - **Company Name**: Insurance company name
+   - **Contact Information**: Address, phone, email
+   - **Insurance Types Offered**: Add types (Comprehensive, Third Party, etc.)
+   - **Commission Rate**: Standard commission percentage
 
-**Child Tables**:
-- Items (Table: Sales Quotation Item)
-- Applied Pricing Rules (Table: Applied Pricing Rules)
-- Discounts (Table: Quotation Discounts)
-- Payment Terms (Table: Payment Schedule)
-- Insurance Details (Table: Quotation Insurance)
+3. **Save the Record**
 
-**Note**: This extends ERPNext's Quotation with automotive-specific features.
+### Creating Pricing Strategies
 
-#### 2. Sales Quotation Item
-**Purpose**: Items in sales quotation (vehicles, parts, or services)
+1. **Navigate to Pricing Strategy**
+   - Go to **Sales and Pricing** module
+   - Click on **Pricing Strategy**
+   - Click **New**
 
-**Key Fields**:
-- Item Type (Select: Vehicle, Part, Service, Accessory)
-- Item (Link: Item)
-- Item Name
-- Description
-- Vehicle Item (Link: Vehicle Item - if Item Type is Vehicle)
-- Qty
-- UOM
-- Rate
-- Discount Percentage
-- Discount Amount
-- Amount
-- Price List Rate
-- Margin Type (Select: Percentage, Amount)
-- Margin Rate or Amount
-- Net Rate
-- Net Amount
-- Warehouse (for stock items)
-- Delivery Date
-- Serial No / Batch No (if applicable)
+2. **Enter Strategy Details**
+   - **Strategy Code**: Unique identifier
+   - **Strategy Name**: Descriptive name
+   - **Strategy Type**: Standard, Promotional, Volume, Customer-Specific, Seasonal
+   - **Valid From/To**: Date range
+   - **Priority**: Higher priority strategies apply first
+   - **Applicable To**: Vehicles, Parts, Services, or All
 
-#### 3. Pricing Strategy
-**Purpose**: Defines pricing strategies for different scenarios
+3. **Add Pricing Rules**
+   - Go to **Pricing Rules** tab
+   - Add rules with:
+     - Rule Type (Discount, Markup, Fixed Price, Percentage)
+     - Applicable To (Item, Item Group, Brand, Customer, etc.)
+     - Conditions and values
 
-**Key Fields**:
-- Strategy Code
-- Strategy Name
-- Description
-- Strategy Type (Select: Standard, Promotional, Volume, Customer-Specific, Seasonal)
-- Valid From
-- Valid To
-- Priority (higher priority strategies are applied first)
-- Applicable To (Select: Vehicles, Parts, Services, All)
-- Conditions (Table: Pricing Conditions)
-- Pricing Rules (Table: Pricing Rules)
-- Status (Select: Active, Inactive)
+4. **Save and Activate**
+   - Set Status to **Active** when ready
 
-#### 4. Pricing Rule
-**Purpose**: Defines specific pricing rules within a strategy
+### Creating Sales Quotations
 
-**Key Fields**:
-- Rule Code
-- Rule Name
-- Pricing Strategy (Link: Pricing Strategy)
-- Rule Type (Select: Discount, Markup, Fixed Price, Percentage)
-- Applicable To (Select: Item, Item Group, Brand, Vehicle Make, Vehicle Model, Customer, Customer Group, Territory)
-- Applicable Item (Link: Item - if Applicable To is Item)
-- Applicable Item Group (Link: Item Group)
-- Applicable Brand (Link: Brand)
-- Applicable Vehicle Make (Link: Vehicle Make)
-- Applicable Vehicle Model (Link: Vehicle Model)
-- Applicable Customer (Link: Customer)
-- Applicable Customer Group (Link: Customer Group)
-- Applicable Territory (Link: Territory)
-- Min Qty (for volume discounts)
-- Max Qty (for volume discounts)
-- Discount Type (Select: Percentage, Amount)
-- Discount Percentage
-- Discount Amount
-- Rate (for fixed price)
-- Priority
-- Status (Select: Active, Inactive)
+1. **Navigate to Sales Quotation**
+   - Go to **Sales and Pricing** module
+   - Click on **Sales Quotation**
+   - Click **New**
 
-#### 5. Insurance Company
-**Purpose**: Insurance companies that provide coverage
+2. **Enter Basic Information**
+   - **Customer**: Select customer
+   - **Quotation Date**: Today's date
+   - **Valid Until**: Expiry date
+   - **Quotation Type**: Vehicle, Parts, Service, or Combined
+   - **Price List**: Select applicable price list
 
-**Key Fields**:
-- Company Code
-- Company Name
-- Customer (Link: Customer - if insurance company is also a customer)
-- Contact Person
-- Email
-- Phone
-- Address
-- Tax ID
-- License Number
-- Insurance Types (Table: Insurance Types Offered)
-- Claims Processing Email
-- Claims Processing Phone
-- Payment Terms
-- Status (Select: Active, Inactive)
+3. **Add Items**
+   - Go to **Items** tab
+   - Click **Add Row**
+   - Select **Item Type** (Vehicle, Part, Service, Accessory)
+   - Select **Item**
+   - Enter **Quantity** and **Rate**
+   - System applies pricing rules automatically
 
-#### 6. Insurance Types Offered
-**Purpose**: Types of insurance offered by insurance company
+4. **Review Applied Pricing Rules**
+   - Go to **Applied Pricing Rules** tab
+   - View which rules were applied
+   - Review discounts and adjustments
 
-**Key Fields**:
-- Insurance Type (Select: Comprehensive, Third Party, Collision, Theft, Fire, etc.)
-- Coverage Description
-- Default Coverage Amount
-- Default Premium Rate
+5. **Add Discounts** (if applicable)
+   - Go to **Discounts** tab
+   - Add additional discounts
+   - Enter discount type and amount
 
-#### 7. Insurance Policy
-**Purpose**: Insurance policies for vehicles
+6. **Add Insurance Details** (if applicable)
+   - Go to **Insurance Details** tab
+   - Select **Insurance Company**
+   - Enter policy details
 
-**Key Fields**:
-- Policy Number
-- Insurance Company (Link: Insurance Company)
-- Customer (Link: Customer)
-- Vehicle (Link: Vehicle Item)
-- Policy Type (Select: Comprehensive, Third Party, Collision, Theft, Fire, etc.)
-- Policy Start Date
-- Policy End Date
-- Coverage Amount
-- Premium Amount
-- Premium Payment Frequency (Select: Monthly, Quarterly, Annually)
-- Premium Due Dates (Table: Premium Schedule)
-- Deductible Amount
-- Status (Select: Active, Expired, Cancelled, Claimed)
-- Renewal Date
-- Auto Renewal (Check)
-- Notes (Text)
+7. **Review Totals**
+   - System calculates:
+     - Subtotal
+     - Total Discount
+     - Total Tax
+     - Grand Total
 
-#### 8. Premium Schedule
-**Purpose**: Premium payment schedule
+8. **Save and Submit**
+   - Save as draft or submit to customer
 
-**Key Fields**:
-- Due Date
-- Premium Amount
-- Paid Amount
-- Payment Date
-- Payment Reference
-- Status (Select: Due, Paid, Overdue)
+### Managing Insurance Claims
 
-#### 9. Insurance Claim
-**Purpose**: Insurance claims for repairs
+1. **Navigate to Insurance Claim**
+   - Go to **Sales and Pricing** module
+   - Click on **Insurance Claim**
+   - Click **New**
 
-**Key Fields**:
-- Claim Number
-- Insurance Company (Link: Insurance Company)
-- Policy (Link: Insurance Policy)
-- Customer (Link: Customer)
-- Vehicle (Link: Vehicle Item)
-- Claim Date
-- Incident Date
-- Incident Description (Text)
-- Claim Type (Select: Repair, Theft, Fire, Accident, etc.)
-- Claim Amount
-- Approved Amount
-- Deductible Amount
-- Net Claim Amount
-- Status (Select: Draft, Submitted, Under Review, Approved, Rejected, Paid)
-- Related Repair Order (Link: General Repair Order or Body Repair Order)
-- Documents (Table: Claim Documents)
-- Approval Date
-- Payment Date
-- Payment Reference
-- Rejection Reason (Text)
+2. **Enter Claim Details**
+   - **Insurance Company**: Select company
+   - **Policy Number**: Policy reference
+   - **Customer**: Claimant
+   - **Vehicle**: Affected vehicle
+   - **Claim Date**: Date of incident
+   - **Claim Amount**: Total claim value
 
-#### 10. Claim Documents
-**Purpose**: Documents related to insurance claim
+3. **Add Claim Documents**
+   - Go to **Documents** tab
+   - Attach photos, estimates, police reports, etc.
 
-**Key Fields**:
-- Document Type (Select: Police Report, Estimate, Photos, Invoice, etc.)
-- Document Name
-- Document (Attach)
-- Upload Date
-- Uploaded By
+4. **Link to Repair Order**
+   - Link to General Repair Order or Body Repair Order
+   - System tracks claim status
 
-#### 11. Price List
-**Purpose**: Price lists for different markets/customers (extends ERPNext Price List)
-
-**Key Fields**:
-- Price List Name
-- Currency
-- Buying (Check) - if this is a buying price list
-- Selling (Check) - if this is a selling price list
-- Valid From
-- Valid To
-- Price List Items (Table: Price List Item)
-- Applicable To (Select: All, Customer, Customer Group, Territory, Vehicle Make, Vehicle Model)
-- Applicable Customer (Link: Customer)
-- Applicable Customer Group (Link: Customer Group)
-- Applicable Territory (Link: Territory)
-- Applicable Vehicle Make (Link: Vehicle Make)
-- Applicable Vehicle Model (Link: Vehicle Model)
-- Status (Select: Active, Inactive)
-
-**Note**: This extends ERPNext's Price List with automotive-specific fields.
-
-#### 12. Price List Item
-**Purpose**: Items in price list (extends ERPNext Item Price)
-
-**Key Fields**:
-- Item (Link: Item)
-- Item Name
-- Item Group (Link: Item Group)
-- Brand (Link: Brand)
-- Vehicle Make (Link: Vehicle Make - if item is vehicle-specific)
-- Vehicle Model (Link: Vehicle Model - if item is vehicle-specific)
-- UOM
-- Rate
-- Valid From
-- Valid To
-- Min Qty (for volume pricing)
-- Max Qty (for volume pricing)
-- Customer (Link: Customer - for customer-specific pricing)
-- Priority
-
-#### 13. Promotional Pricing
-**Purpose**: Promotional pricing and discounts
-
-**Key Fields**:
-- Promotion Code
-- Promotion Name
-- Description
-- Promotion Type (Select: Discount, Buy X Get Y, Bundle, Cashback)
-- Valid From
-- Valid To
-- Applicable Items (Table: Promotional Items)
-- Discount Type (Select: Percentage, Amount)
-- Discount Percentage
-- Discount Amount
-- Min Purchase Amount
-- Max Discount Amount
-- Usage Limit (per customer)
-- Total Usage Limit
-- Current Usage Count
-- Status (Select: Active, Inactive, Expired)
-- Terms and Conditions (Text Editor)
-
-#### 14. Promotional Items
-**Purpose**: Items included in promotion
-
-**Key Fields**:
-- Item (Link: Item)
-- Item Group (Link: Item Group)
-- Brand (Link: Brand)
-- Vehicle Make (Link: Vehicle Make)
-- Vehicle Model (Link: Vehicle Model)
-- Discount Type (Select: Percentage, Amount)
-- Discount Percentage
-- Discount Amount
-
-#### 15. Customer Pricing Agreement
-**Purpose**: Special pricing agreements with customers
-
-**Key Fields**:
-- Agreement Number
-- Customer (Link: Customer)
-- Agreement Date
-- Valid From
-- Valid To
-- Agreement Type (Select: Fixed Price, Discount, Volume Based, Tiered)
-- Items (Table: Customer Pricing Items)
-- Terms and Conditions (Text Editor)
-- Status (Select: Active, Expired, Cancelled)
-- Auto Renewal (Check)
-
-#### 16. Customer Pricing Items
-**Purpose**: Items covered in customer pricing agreement
-
-**Key Fields**:
-- Item (Link: Item)
-- Item Group (Link: Item Group)
-- Brand (Link: Brand)
-- Vehicle Make (Link: Vehicle Make)
-- Vehicle Model (Link: Vehicle Model)
-- Pricing Type (Select: Fixed Price, Discount Percentage, Discount Amount)
-- Fixed Rate
-- Discount Percentage
-- Discount Amount
-- Min Qty
-- Max Qty
-
-#### 17. Quotation Insurance
-**Purpose**: Insurance details in quotation
-
-**Key Fields**:
-- Insurance Type (Select: Comprehensive, Third Party, etc.)
-- Insurance Company (Link: Insurance Company)
-- Coverage Amount
-- Premium Amount
-- Policy Term (years)
-- Is Included (Check) - if insurance is included in quotation
-- Notes (Text)
-
-#### 18. Applied Pricing Rules
-**Purpose**: Pricing rules applied to quotation
-
-**Key Fields**:
-- Pricing Rule (Link: Pricing Rule)
-- Rule Name
-- Applied Discount Type
-- Applied Discount Percentage
-- Applied Discount Amount
-- Applied Rate
-- Original Rate
-- Final Rate
-
-#### 19. Quotation Discounts
-**Purpose**: Discounts applied to quotation
-
-**Key Fields**:
-- Discount Type (Select: Percentage, Amount, Promotional Code)
-- Discount Percentage
-- Discount Amount
-- Promotional Code (Link: Promotional Pricing)
-- Discount Reason
-- Applied On (Select: Grand Total, Item, Item Group)
-
-#### 20. Sales and Pricing Settings
-**Purpose**: Module-level settings
-
-**Key Fields**:
-- Default Price List
-- Default Currency
-- Default Quotation Validity (days)
-- Auto-apply Pricing Rules (Check)
-- Require Pricing Rule Approval (Check)
-- Default Insurance Company
-- Insurance Claim Approval Workflow
-- Enable Promotional Pricing (Check)
-- Enable Customer Pricing Agreements (Check)
-- Naming Series for Sales Quotation
-- Naming Series for Insurance Policy
-- Naming Series for Insurance Claim
-- Naming Series for Promotional Pricing
-- Naming Series for Customer Pricing Agreement
-
-### Business Logic
-
-#### Pricing Rule Application:
-1. System evaluates pricing rules in priority order
-2. Rules are filtered based on:
-   - Applicable To (Item, Item Group, Brand, Vehicle, Customer, etc.)
-   - Valid dates
-   - Quantity ranges
-   - Customer groups/territories
-3. Highest priority matching rule is applied
-4. Multiple rules can be applied if configured
-5. Final price is calculated after all rules
-
-#### Insurance Claim Workflow:
-1. Create claim from repair order
-2. Submit claim to insurance company
-3. Insurance company reviews and approves/rejects
-4. If approved, payment is processed
-5. Claim status is updated throughout the process
-
-#### Sales Quotation Workflow:
-1. Create quotation with items (vehicles/parts/services)
-2. System applies pricing rules automatically
-3. Add discounts if applicable
-4. Add insurance if required
-5. Submit quotation to customer
-6. Customer accepts/rejects
-7. If accepted, convert to Sales Order
-
-### Integration Points
-- **ERPNext Quotation**: Base quotation functionality
-- **ERPNext Price List**: Base price list functionality
-- **ERPNext Item Price**: Base item pricing
-- **Sales Order**: Convert quotation to order
-- **Sales Invoice**: For billing
-- **General Repair Order**: For insurance claims
-- **Body Repair Order**: For insurance claims
-- **Vehicle Sales**: For vehicle quotations
-- **Customer**: For customer-specific pricing
-
-### Reports
-- Sales Quotation Report (by status, customer, item type)
-- Pricing Rule Effectiveness Report
-- Insurance Claims Report (by company, status, amount)
-- Insurance Policy Expiry Report
-- Promotional Pricing Usage Report
-- Customer Pricing Agreement Report
-- Price Comparison Report (across price lists)
-- Quotation Conversion Rate Report
+5. **Save and Submit**
+   - Submit for processing
+   - Track approval status
 
 ---
 
-## Common/Shared DocTypes
+## Common Workflows
 
-### 1. Vehicle Item (Shared)
-Used across all modules for vehicle identification.
+### Complete Repair Workflow
 
-### 2. Repair Concern (Shared)
-Used in both General Repair and Body Repair modules.
+1. **Customer Arrives**
+   - Create Gate Pass (Entry)
+   - Create General Repair Order or Body Repair Order
 
-### 3. Repair Diagnostic (Shared)
-Used in both General Repair and Body Repair modules.
+2. **Initial Assessment**
+   - Perform diagnostics
+   - Complete pre-repair inspection
+   - Document findings
 
-### 4. Repair Type (Shared)
-Used in both General Repair and Body Repair modules.
+3. **Work Authorization**
+   - Get customer approval
+   - Submit repair order
+   - Create Job Cards for technicians
 
-### 5. Transmission Type
-**Purpose**: Vehicle transmission types (Manual, Automatic, CVT, etc.)
+4. **Work Execution**
+   - Technicians update Job Cards
+   - Add service items and parts as work progresses
+   - Document with photos (for body repairs)
 
-### 6. Drive Type
-**Purpose**: Vehicle drive types (FWD, RWD, AWD, 4WD)
+5. **Quality Check**
+   - Perform post-repair inspection
+   - Verify work completion
 
-### 7. Fuel Type
-**Purpose**: Fuel types (Petrol, Diesel, Electric, Hybrid, etc.)
+6. **Billing**
+   - Create Sales Invoice
+   - Separate invoices for customer, insurance, or warranty
+   - Process payment
 
-### 8. Body Type
-**Purpose**: Body types (Sedan, SUV, Hatchback, Coupe, etc.)
+7. **Vehicle Delivery**
+   - Create Gate Pass (Exit)
+   - Hand over vehicle to customer
+   - Update odometer reading
 
----
+### Complete Sales Workflow
 
-## Technical Implementation Notes
+1. **Customer Inquiry**
+   - Create Vehicle Quotation
+   - Configure vehicle with accessories
+   - Apply pricing rules and discounts
 
-### 1. Serial Number Costing for Vehicles
-- Use ERPNext's serial number tracking
-- Implement custom method to calculate current cost from Stock Ledger Entry
-- Ensure Stock Ledger Entry is created for each vehicle purchase
-- Use serial number in Sales Invoice for accurate COGS
+2. **Quotation Approval**
+   - Submit quotation to customer
+   - Track quotation status
 
-### 2. Parts Supersession Implementation
-- Create custom validation in Item to check for supersession
-- Implement JavaScript in forms to suggest superseded parts
-- Create custom query filters for parts selection
-- Maintain historical data for reporting
+3. **Order Confirmation**
+   - Convert quotation to Sales Order
+   - Process payment/deposit
 
-### 3. Module Structure
-```
-autods/
-├── general_repair/
-│   ├── doctype/
-│   ├── module_onboarding/
-│   └── workspace/
-├── body_repair/
-│   ├── doctype/
-│   ├── module_onboarding/
-│   └── workspace/
-├── vehicle_sales/
-│   ├── doctype/
-│   ├── module_onboarding/
-│   └── workspace/
-├── spareparts/
-│   ├── doctype/
-│   ├── module_onboarding/
-│   └── workspace/
-├── sales_and_pricing/
-│   ├── doctype/
-│   ├── module_onboarding/
-│   └── workspace/
-└── autods/  # Shared doctypes
-    └── doctype/
-```
+4. **Vehicle Preparation**
+   - Prepare vehicle for delivery
+   - Install accessories if ordered
 
-### 4. Database Considerations
-- Use proper indexing on serial numbers for performance
-- Index vehicle make/model/variant for quick filtering
-- Index parts supersession relationships
-- Consider partitioning for large transaction tables
+5. **Delivery**
+   - Create Vehicle Delivery
+   - Complete delivery checklist
+   - Hand over vehicle and documents
 
-### 5. API Endpoints
-- Vehicle search by make/model/variant
-- Parts search with compatibility filter
-- Supersession lookup API
-- Vehicle cost calculation API
-- Parts availability check
-- Pricing rule calculation API
-- Insurance claim submission API
-- Quotation generation API
-- Promotional code validation API
+6. **Post-Delivery**
+   - Create Sales Invoice
+   - Update vehicle status
+   - Schedule follow-up
 
-### 6. Reports
-- Vehicle Sales Report (by make/model/variant)
-- Parts Sales Report (with supersession tracking)
-- Repair Order Summary
-- Parts Inventory Report (with compatibility)
-- Vehicle Cost Analysis Report
-- Parts Supersession Report
-- Sales Quotation Report (by status, customer, item type)
-- Pricing Rule Effectiveness Report
-- Insurance Claims Report (by company, status, amount)
-- Insurance Policy Expiry Report
-- Promotional Pricing Usage Report
-- Customer Pricing Agreement Report
-- Price Comparison Report (across price lists)
-- Quotation Conversion Rate Report
+### Parts Ordering Workflow
+
+1. **Identify Need**
+   - From repair order, identify required parts
+   - Check inventory availability
+
+2. **Handle Supersession**
+   - If part is superseded, system suggests replacement
+   - Confirm or override as needed
+
+3. **Check Compatibility**
+   - System filters parts by vehicle compatibility
+   - Verify selected parts are correct
+
+4. **Order Parts** (if not in stock)
+   - Create Purchase Order
+   - Receive parts via Purchase Receipt
+
+5. **Consume Parts**
+   - Add parts to repair order
+   - System creates Stock Entry on submission
+   - Inventory is updated automatically
 
 ---
 
-## Security & Permissions
+## Tips and Best Practices
 
-### Roles
-- **General Repair Manager**: Full access to General Repair module
-- **Body Repair Manager**: Full access to Body Repair module
-- **Vehicle Sales Manager**: Full access to Vehicle Sales module
-- **Spareparts Manager**: Full access to Spareparts module
-- **Sales and Pricing Manager**: Full access to Sales and Pricing module
-- **Service Advisor**: Create and manage repair orders
-- **Technician**: View assigned work, update status
-- **Sales Executive**: Create quotations and sales orders
-- **Insurance Coordinator**: Manage insurance policies and claims
+### General Tips
 
-### Permission Rules
-- Technicians can only view/edit their assigned orders
-- Service Advisors can create orders but may need approval for high-value orders
-- Managers have full access to their respective modules
-- System Manager has access to all modules
+1. **Master Data First**
+   - Set up all master data before processing transactions
+   - Maintain consistent naming conventions
+   - Keep master data updated
+
+2. **Use Naming Series**
+   - Configure naming series for all document types
+   - Makes documents easier to identify and track
+
+3. **Regular Backups**
+   - Ensure regular system backups
+   - Test backup restoration procedures
+
+4. **User Training**
+   - Train users on their specific modules
+   - Document custom workflows
+   - Keep training materials updated
+
+### General Repair Tips
+
+1. **Complete Inspections**
+   - Always perform pre-repair inspections
+   - Document findings thoroughly
+   - Use photos when helpful
+
+2. **Accurate Time Tracking**
+   - Record actual hours worked
+   - Helps with pricing and scheduling
+
+3. **Parts Management**
+   - Check parts availability before starting work
+   - Order parts in advance when possible
+   - Track parts consumption accurately
+
+### Vehicle Sales Tips
+
+1. **Vehicle Configuration**
+   - Maintain accurate vehicle master data
+   - Keep pricing updated
+   - Document all vehicle features
+
+2. **Quotation Management**
+   - Set appropriate validity periods
+   - Follow up on pending quotations
+   - Track conversion rates
+
+3. **Accessory Sales**
+   - Promote compatible accessories
+   - Bundle accessories for better value
+   - Track installation costs
+
+### Spareparts Tips
+
+1. **Supersession Management**
+   - Keep supersession records updated
+   - Review supersession history regularly
+   - Train staff on supersession handling
+
+2. **Compatibility Tracking**
+   - Maintain accurate compatibility records
+   - Update when new models are added
+   - Use compatibility for better part selection
+
+3. **Inventory Management**
+   - Set appropriate reorder levels
+   - Monitor fast-moving parts
+   - Regular stock audits
+
+### Pricing Tips
+
+1. **Pricing Strategies**
+   - Test different pricing strategies
+   - Monitor strategy effectiveness
+   - Adjust based on market conditions
+
+2. **Customer Pricing**
+   - Maintain customer-specific agreements
+   - Review and update regularly
+   - Track profitability by customer
+
+3. **Promotional Pricing**
+   - Plan promotions in advance
+   - Set clear start and end dates
+   - Monitor promotional performance
 
 ---
 
-## Future Enhancements
+## Troubleshooting
 
-1. **Warranty Management**: Track vehicle warranties and warranty claims
-2. **Service History**: Complete service history per vehicle
-3. **Parts Forecasting**: Predict parts demand based on service patterns
-4. **Mobile App**: For technicians and service advisors
-5. **Customer Portal**: For customers to view service history and book services
-6. **Integration with OEM Systems**: For parts ordering and warranty claims
-7. **Advanced Reporting**: Analytics and business intelligence
-8. **Multi-location Support**: For dealerships with multiple locations
+### Common Issues
+
+#### Issue: Cannot create repair order
+
+**Possible Causes:**
+- Missing master data (Customer, Vehicle, Repair Type)
+- Insufficient permissions
+- Required fields not filled
+
+**Solutions:**
+- Verify all master data is set up
+- Check user permissions
+- Review required fields
+
+#### Issue: Parts not showing in repair order
+
+**Possible Causes:**
+- Parts not compatible with vehicle
+- Parts not in selected warehouse
+- Parts marked as inactive
+
+**Solutions:**
+- Check parts compatibility settings
+- Verify warehouse selection
+- Check item status
+
+#### Issue: Pricing rules not applying
+
+**Possible Causes:**
+- Pricing strategy not active
+- Date range expired
+- Conditions not met
+- Lower priority strategy overriding
+
+**Solutions:**
+- Check strategy status and dates
+- Verify conditions are met
+- Review strategy priority
+
+#### Issue: Cannot submit repair order
+
+**Possible Causes:**
+- Missing required child table entries
+- Invalid dates
+- Negative quantities or amounts
+- Validation errors
+
+**Solutions:**
+- Review all tabs for required entries
+- Check date fields
+- Verify all amounts are positive
+- Read validation messages
+
+#### Issue: Stock Entry not created
+
+**Possible Causes:**
+- Repair order not submitted
+- No parts in order
+- Warehouse not specified
+- Stock Entry creation disabled in settings
+
+**Solutions:**
+- Ensure order is submitted
+- Verify parts are added
+- Check warehouse settings
+- Review General Repair Settings
+
+### Getting Help
+
+1. **System Administrator**
+   - Contact your system administrator for:
+     - Permission issues
+     - Configuration changes
+     - Master data setup
+
+2. **Documentation**
+   - Refer to this guide
+   - Check ERPNext documentation
+   - Review module-specific help
+
+3. **Support**
+   - Contact Agilasoft Technologies Inc. for:
+     - Technical support
+     - Feature requests
+     - Bug reports
 
 ---
 
-## Migration Considerations
+## Appendix
 
-### From Existing AutoDS
-1. Map existing Repair module to General Repair
-2. Create Body Repair module from scratch
-3. Enhance Vehicle Sales with new features
-4. Add Spareparts module with supersession
-5. Create Sales and Pricing module with pricing and insurance management
-6. Migrate existing data with proper mapping
-7. Update all references and links
+### Glossary
 
-### Data Migration Steps
-1. Export existing data
-2. Map to new structure
-3. Import with validation
-4. Verify data integrity
-5. Update user permissions
-6. Train users on new structure
+- **Bill Type**: How an item is billed (Customer, Insurance, or Warranty)
+- **Body Repair**: Repairs to vehicle body, paint, and panels
+- **Diagnostic**: Procedure to identify vehicle problems
+- **Edition**: Specific trim level of a vehicle variant
+- **General Repair**: Basic mechanical repairs and maintenance
+- **Job Card**: Work assignment for technicians
+- **Make**: Vehicle manufacturer (e.g., Toyota, Honda)
+- **Model**: Specific vehicle model (e.g., Camry, Accord)
+- **PMS**: Preventive Maintenance Service
+- **Parts Supersession**: When one part replaces another
+- **Quotation**: Sales proposal to customer
+- **Serial Number**: Unique vehicle identifier (VIN/chassis number)
+- **Service Category**: Classification of services
+- **Variant**: Specific configuration of a model (engine, transmission, etc.)
+- **Vehicle Item**: Individual vehicle in inventory
+
+### Keyboard Shortcuts
+
+- **Ctrl + S**: Save document
+- **Ctrl + Enter**: Submit document
+- **Ctrl + B**: Bold text (in text fields)
+- **Ctrl + I**: Italic text (in text fields)
+- **F2**: Edit document
+- **F9**: Refresh
+
+### Document Statuses
+
+- **Draft**: Document is being prepared
+- **Submitted**: Document is finalized
+- **Cancelled**: Document is cancelled
+- **Completed**: Work is finished (for orders)
 
 ---
 
-## Conclusion
+## Revision History
 
-This design provides a comprehensive framework for rebuilding the AutoDS application with five distinct modules. Each module is designed to be independent yet integrated, following ERPNext best practices and leveraging ERPNext's built-in functionality while adding automotive-specific features.
+| Version | Date | Changes | Author |
+|---------|------|---------|--------|
+| 1.0 | 2025-01-XX | Initial release | AutoDS Team |
 
-The design emphasizes:
-- Clear module boundaries
-- Proper integration with ERPNext core
-- Serial number-based costing for vehicles
-- Parts supersession management
-- Comprehensive workflow support
-- Scalability and maintainability
+---
 
+**AutoDS User's Guide**  
+Copyright © 2025 Agilasoft Technologies Inc.  
+All rights reserved.
+
+For support, contact: info@agilasoft.com
