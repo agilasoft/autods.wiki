@@ -36,6 +36,32 @@ This document outlines the comprehensive reporting and analytics solution for th
 - By Date (Daily/Weekly/Monthly)
 - By Status
 
+**Associated Charts**:
+1. **Orders Trend Chart** (Line Chart)
+   - X-axis: Repair Date (grouped by day/week/month)
+   - Y-axis: Count of Orders
+   - Purpose: Show order volume trends over time
+
+2. **Revenue Trend Chart** (Line Chart)
+   - X-axis: Repair Date (grouped by day/week/month)
+   - Y-axis: Sum of Grand Total
+   - Purpose: Show revenue trends over time
+
+3. **Orders by Status Chart** (Pie Chart)
+   - Group By: Status (Draft/Submitted/Cancelled)
+   - Metric: Count of Orders
+   - Purpose: Visualize status distribution
+
+4. **Revenue by Repair Type Chart** (Bar Chart)
+   - X-axis: Repair Type
+   - Y-axis: Sum of Grand Total
+   - Purpose: Compare revenue across repair types
+
+5. **Top Customers Chart** (Bar Chart - Horizontal)
+   - X-axis: Sum of Grand Total
+   - Y-axis: Customer (Top 10)
+   - Purpose: Identify top revenue-generating customers
+
 ---
 
 ### 1.2 General Repair Order Detailed Report
@@ -64,6 +90,17 @@ This document outlines the comprehensive reporting and analytics solution for th
 - Date Range
 - Repair Type
 - Bill Type
+
+**Associated Charts**:
+1. **Revenue by Bill Type Chart** (Pie/Donut Chart)
+   - Group By: Bill Type (Customer/Insurance/Warranty)
+   - Metric: Sum of Amount
+   - Purpose: Visualize revenue distribution by billing type
+
+2. **Service Items vs Parts vs Sundry Chart** (Stacked Bar Chart)
+   - X-axis: Order Number or Date
+   - Y-axis: Amount (stacked by Service Items, Parts, Sundry Items)
+   - Purpose: Compare revenue components per order
 
 ---
 
@@ -97,6 +134,32 @@ This document outlines the comprehensive reporting and analytics solution for th
 - Customer
 - Repair Type
 - Bill Type
+
+**Associated Charts**:
+1. **Revenue Trend Chart** (Line Chart)
+   - X-axis: Period (Date - Daily/Weekly/Monthly)
+   - Y-axis: Sum of Total Revenue
+   - Purpose: Track revenue trends over time
+
+2. **Revenue by Bill Type Chart** (Pie/Donut Chart)
+   - Group By: Bill Type
+   - Metric: Sum of Total Revenue
+   - Purpose: Show revenue distribution by billing type
+
+3. **Revenue by Repair Type Chart** (Bar Chart)
+   - X-axis: Repair Type
+   - Y-axis: Sum of Total Revenue
+   - Purpose: Compare revenue across repair types
+
+4. **Revenue Components Chart** (Stacked Area Chart)
+   - X-axis: Period (Date)
+   - Y-axis: Amount (stacked: Service Items, Parts, Sundry Items)
+   - Purpose: Show revenue breakdown over time
+
+5. **Revenue Growth Chart** (Line Chart with Percentage)
+   - X-axis: Period
+   - Y-axis: Revenue Growth % (Period over Period)
+   - Purpose: Track revenue growth rate
 
 ---
 
@@ -135,6 +198,32 @@ This document outlines the comprehensive reporting and analytics solution for th
 - Item Type
 - Warehouse
 - Customer
+
+**Associated Charts**:
+1. **Parts Consumption Trend Chart** (Line Chart)
+   - X-axis: Repair Date (grouped by day/week/month)
+   - Y-axis: Sum of Quantity
+   - Purpose: Track parts consumption trends over time
+
+2. **Parts Consumption by Type Chart** (Pie/Donut Chart)
+   - Group By: Item Type (Mechanical Part/Body Part/Paint Material/Other)
+   - Metric: Sum of Quantity or Sum of Amount
+   - Purpose: Visualize parts consumption by category
+
+3. **Top Parts Consumed Chart** (Bar Chart)
+   - X-axis: Sum of Quantity
+   - Y-axis: Item Name (Top 10)
+   - Purpose: Identify most frequently used parts
+
+4. **Parts Value Trend Chart** (Line Chart)
+   - X-axis: Repair Date (grouped by day/week/month)
+   - Y-axis: Sum of Amount
+   - Purpose: Track parts value consumption over time
+
+5. **Parts by Warehouse Chart** (Bar Chart)
+   - X-axis: Warehouse
+   - Y-axis: Sum of Quantity
+   - Purpose: Compare parts consumption across warehouses
 
 ---
 
@@ -216,6 +305,37 @@ This document outlines the comprehensive reporting and analytics solution for th
 - Status
 - Service Category
 
+**Associated Charts**:
+1. **Job Card Status Distribution Chart** (Pie/Donut Chart)
+   - Group By: Status
+   - Metric: Count of Job Cards
+   - Purpose: Visualize job card status distribution
+
+2. **Technician Performance Chart** (Bar Chart)
+   - X-axis: Technician
+   - Y-axis: Count of Completed Job Cards or Average Completion Time
+   - Purpose: Compare technician performance
+
+3. **On-Time Completion Rate Chart** (Bar Chart)
+   - X-axis: Technician or Work Area
+   - Y-axis: On-Time Completion Rate (%)
+   - Purpose: Track on-time completion performance
+
+4. **Average Completion Time Chart** (Bar Chart)
+   - X-axis: Technician or Service Category
+   - Y-axis: Average Completion Time (Hours)
+   - Purpose: Compare completion times
+
+5. **Work Area Utilization Chart** (Bar Chart)
+   - X-axis: Work Area
+   - Y-axis: Count of Job Cards
+   - Purpose: Track work area usage
+
+6. **Completion Time Trend Chart** (Line Chart)
+   - X-axis: Date
+   - Y-axis: Average Completion Time
+   - Purpose: Track completion time trends over time
+
 ---
 
 ### 1.7 General Repair Bill Type Analysis Report
@@ -246,6 +366,32 @@ This document outlines the comprehensive reporting and analytics solution for th
 - Date Range
 - Bill Type
 - Customer/Insurance Company
+
+**Associated Charts**:
+1. **Revenue by Bill Type Chart** (Pie/Donut Chart)
+   - Group By: Bill Type
+   - Metric: Sum of Total Amount
+   - Purpose: Visualize revenue distribution by billing type
+
+2. **Bill Type Trend Chart** (Stacked Area Chart)
+   - X-axis: Period (Date)
+   - Y-axis: Amount (stacked by Bill Type)
+   - Purpose: Track bill type trends over time
+
+3. **Top Insurance Companies Chart** (Bar Chart)
+   - X-axis: Sum of Total Amount
+   - Y-axis: Insurance Company (Top 10)
+   - Purpose: Identify top insurance companies by revenue
+
+4. **Warranty Claims Trend Chart** (Line Chart)
+   - X-axis: Period (Date)
+   - Y-axis: Sum of Total Amount (Bill Type = Warranty)
+   - Purpose: Track warranty claims over time
+
+5. **Bill Type Percentage Trend Chart** (Stacked Bar Chart - 100%)
+   - X-axis: Period (Date)
+   - Y-axis: Percentage (stacked by Bill Type)
+   - Purpose: Show bill type distribution over time
 
 ---
 
@@ -279,6 +425,33 @@ This document outlines the comprehensive reporting and analytics solution for th
 - Customer
 - Date Range
 - Vehicle Unit
+
+**Associated Charts**:
+1. **Top Customers by Revenue Chart** (Bar Chart - Horizontal)
+   - X-axis: Sum of Total Revenue
+   - Y-axis: Customer (Top 10)
+   - Purpose: Identify top revenue-generating customers
+
+2. **Customer Order Frequency Chart** (Bar Chart)
+   - X-axis: Customer
+   - Y-axis: Total Orders
+   - Purpose: Identify repeat customers
+
+3. **Average Order Value by Customer Chart** (Bar Chart)
+   - X-axis: Customer
+   - Y-axis: Average Order Value
+   - Purpose: Compare average order values across customers
+
+4. **Customer Lifetime Value Chart** (Bar Chart)
+   - X-axis: Customer
+   - Y-axis: Total Revenue (Lifetime)
+   - Purpose: Show customer lifetime value
+
+5. **Customer Revenue Trend Chart** (Line Chart - Multi-series)
+   - X-axis: Date
+   - Y-axis: Sum of Total Revenue
+   - Series: Top 5 Customers
+   - Purpose: Track revenue trends for top customers
 
 ---
 
@@ -339,6 +512,32 @@ This document outlines the comprehensive reporting and analytics solution for th
 - Item
 - Item Type
 - Warehouse
+
+**Associated Charts**:
+1. **Top Consumed Items Chart** (Bar Chart)
+   - X-axis: Sum of Quantity Consumed
+   - Y-axis: Item Name (Top 10)
+   - Purpose: Identify most consumed items
+
+2. **Inventory Value by Item Type Chart** (Pie/Donut Chart)
+   - Group By: Item Type
+   - Metric: Sum of Total Value
+   - Purpose: Visualize inventory value by category
+
+3. **Inventory Consumption Trend Chart** (Line Chart)
+   - X-axis: Date (Last Used Date)
+   - Y-axis: Sum of Total Value
+   - Purpose: Track inventory consumption trends
+
+4. **Inventory by Warehouse Chart** (Bar Chart)
+   - X-axis: Warehouse
+   - Y-axis: Sum of Total Value
+   - Purpose: Compare inventory consumption across warehouses
+
+5. **Item Consumption Frequency Chart** (Bar Chart)
+   - X-axis: Item Name
+   - Y-axis: Number of Orders
+   - Purpose: Identify items used most frequently
 
 ---
 
@@ -615,11 +814,20 @@ This document outlines the comprehensive reporting and analytics solution for th
   - JSON configuration file
   - Python script file
   - Optional: JS file for customizations
+  - Associated charts (stored in `autods/general_repair/report_chart/`)
+  - Charts will be linked to reports using `use_report_chart: 1` and `report_name` field
 
 ### 5.2 Chart Structure
-- Charts will be Dashboard Charts
-- Charts will be stored in: `autods/general_repair/dashboard_chart/`
-- Each chart will have a JSON configuration file
+- **Report Charts**: Charts linked to reports
+  - Will be stored in: `autods/general_repair/report_chart/`
+  - Each chart will have a JSON configuration file
+  - Will use `use_report_chart: 1` and reference the report name
+  - Charts will automatically use report filters and data
+  
+- **Dashboard Charts**: Standalone charts for dashboards
+  - Will be stored in: `autods/general_repair/dashboard_chart/`
+  - Each chart will have a JSON configuration file
+  - Can be based on DocType or Report
 
 ### 5.3 Number Cards Structure
 - Number cards will be stored in: `autods/general_repair/number_card/`
@@ -735,18 +943,20 @@ def get_data(filters):
 After confirmation, implementation will proceed in the following order:
 1. Create report directory structure
 2. Implement Query Reports (10 reports)
-3. Create Dashboard Charts (15 charts)
-4. Create Number Cards (10 cards)
-5. Create/Update Analytics Dashboard
-6. Set up permissions
-7. Test all reports, charts, and dashboards
-8. Update workspace to include new reports and dashboard
+3. Create Report Charts (48 charts - linked to reports)
+4. Create Dashboard Charts (15 standalone charts)
+5. Create Number Cards (10 cards)
+6. Create/Update Analytics Dashboard
+7. Set up permissions
+8. Test all reports, charts, and dashboards
+9. Update workspace to include new reports and dashboard
 
 ---
 
 **Total Components to Create:**
 - 10 Query Reports
-- 15 Dashboard Charts
+- 48 Report Charts (associated with reports)
+- 15 Dashboard Charts (standalone)
 - 10 Number Cards
 - 1 Analytics Dashboard
-- **Total: 36 components**
+- **Total: 84 components**
