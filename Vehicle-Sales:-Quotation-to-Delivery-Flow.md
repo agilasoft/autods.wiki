@@ -8,7 +8,7 @@
 
 ## 1. Overview
 
-Vehicle sales in AutoDS use standard **ERPNext** transactions (Quotation → Sales Order → Delivery Note → Sales Invoice), with custom **Vehicle Sales** fields and **Vehicle Unit** linking for tracking and reporting. Accounting for **cost** (inventory, COGS) and **revenue** (sales income) follows ERPNext’s stock and accounts logic; Vehicle Unit cost fields support **management reporting** and reconciliation. You can add costs on a **Vehicle Unit** via the **Configurations & Accessories** tab (accessories, optional fittings, configurations); the serial number’s **inventory cost** in the ledger is updated only from **Stock Ledger Entry** (e.g. Purchase Receipt, Stock Entry), not from adding those accessory rows.
+Vehicle sales in AutoDS use standard **ERPNext** transactions (Quotation → Sales Order → Delivery Note → Sales Invoice), with custom **Vehicle Sales** fields and **Vehicle Unit** linking for tracking and reporting. Accounting for **cost** (inventory, COGS) and **revenue** (sales income) follows ERPNext’s stock and accounts logic; Vehicle Unit cost fields support **management reporting** and reconciliation. Adding costs to a vehicle unit (accessories, features, configurations) **for inventory and COGS** requires: (1) **Stock Entry** to issue the accessory items from warehouse, (2) a **Job Card** to record installation work and installation cost, and (3) once installed, **adding that total cost to the vehicle serial number’s inventory** (so the Stock Ledger valuation for that serial no includes base + accessories + installation). The **Configurations & Accessories** tab on Vehicle Unit records cost for reporting; to reflect it in the ledger and in COGS on sale, the Stock Entry + Job Card + add-cost-to-serial process (see §3.3.1) must be followed.
 
 ---
 
@@ -116,7 +116,39 @@ Vehicle Unit has a **Configurations & Accessories** tab with a child table **Veh
   - **Total Accessory / Config Cost** = sum of all child **Vehicle Unit Accessory** `total_cost`.
   - **Total Unit Cost** = **Current Cost** (from Stock Ledger, see below) + **Total Accessory / Config Cost**.
 
-So adding rows in **Configurations & Accessories** increases the unit’s **total cost for reporting**; it does **not** by itself change the serial number’s value in the **Stock Ledger** (see next subsection).
+So adding rows in **Configurations & Accessories** increases the unit’s **total cost for reporting**; it does **not** by itself change the serial number’s value in the **Stock Ledger**. For accessory and installation costs to be reflected in the **inventory cost of the vehicle serial number** (and thus in GL and COGS), the process in **3.3.1** must be followed.
+
+#### 3.3.1 Required process: Stock Entry (issue accessories) + Job Card (installation) + add cost to serial number
+
+Adding costs to a vehicle unit so that **inventory** (and COGS on sale) reflects them requires:
+
+1. **Stock Entry (Material Issue)** — Issue the accessory items from warehouse to the job. This:
+   - Consumes accessory inventory (reduces stock; valuation is in Stock Ledger for those items).
+   - Records **material cost** (the value of accessories issued).
+   - Can be linked to a **Job Card** (e.g. created from Material Request raised from the Job Card). AutoDS supports setting `job_card` and `repair_order` on Stock Entry when created from a Material Request linked to a Job Card.
+
+2. **Job Card** — Record the installation work for the vehicle unit. The Job Card:
+   - Links to **Vehicle Unit** (and optionally Repair Order).
+   - Captures **installation cost** (labor, time, or a dedicated installation-cost field if configured).
+   - Can drive the Material Request / Stock Entry for issuing accessories (step 1).
+   - When completed, provides the **installation cost** to be added to the vehicle’s inventory value.
+
+3. **Add cost to the vehicle serial number** — Once accessories are installed, the **total cost** (material cost from the Stock Entry + installation cost from the Job Card) must be **added to the inventory cost of the vehicle serial number**. That way:
+   - The **Stock Ledger Entry** for that serial no + warehouse gets an updated **valuation_rate** that includes base vehicle cost + accessories issued + installation.
+   - **Vehicle Unit**’s **Current Cost** (pulled from SLE on save) then reflects the full cost.
+   - On sale, **COGS** will use this updated valuation, so gross margin is correct.
+
+**How “add cost to serial number” is done:** In ERPNext, the inventory value of a serial number is changed only by **stock transactions**. So step 3 is typically done via a **Stock Entry** that increases the value of that vehicle serial no (e.g. a Repack, or a custom purpose that posts an additional valuation to the same serial + warehouse). The exact mechanism (manual Stock Entry, automated from Job Card completion, or custom app logic) depends on implementation; the requirement is that the serial number’s **valuation_rate** in the Stock Ledger includes the added accessory and installation cost.
+
+**Summary of the flow:**
+
+| Step | Document / action | Effect |
+|------|-------------------|--------|
+| 1 | **Stock Entry** (Material Issue) – issue accessories | Accessory stock reduced; material cost known. |
+| 2 | **Job Card** – installation work and installation cost | Installation cost captured and linked to Vehicle Unit. |
+| 3 | **Add cost to serial number** (e.g. Stock Entry that adds value to vehicle serial) | SLE **valuation_rate** for vehicle serial no increased; Vehicle Unit **Current Cost** reflects full cost on next save. |
+
+After step 3, the vehicle serial number’s inventory cost in the ledger and on **Vehicle Unit** (Current Cost) includes base cost + accessories + installation; **Total Unit Cost** on Vehicle Unit can still add any further **Vehicle Unit Accessory** rows used for reporting only (or you may use SLE as the single source of cost once step 3 is implemented).
 
 ### 3.4 How inventory cost is updated for that serial number
 
@@ -128,11 +160,11 @@ The **inventory cost** shown for a vehicle serial number in the system has two p
      - It looks up the latest **Stock Ledger Entry** for that **Code** (serial no) + **Warehouse** and reads **valuation_rate**.
      - **Current Cost** on Vehicle Unit is set to that `valuation_rate`.
      - If there is no SLE for that serial no + warehouse, **Current Cost** falls back to **Purchase Price** (e.g. from Purchase Receipt or manual).
-   - So the **serial number’s inventory value** in the GL is updated only by **stock transactions** that create or update SLEs: **Purchase Receipt**, **Stock Entry** (Material Receipt, Repack, etc.). Adding accessories or features on the Vehicle Unit form does **not** create or change any Stock Ledger Entry for that serial number.
+   - The **serial number’s inventory value** in the GL is updated only by **stock transactions** that create or update SLEs: **Purchase Receipt**, **Stock Entry** (Material Receipt, Repack, or a Stock Entry that adds value to the vehicle serial after installation — see **3.3.1**). Adding rows on the Vehicle Unit **Configurations & Accessories** tab does **not** by itself create or change any Stock Ledger Entry for that serial number; to include accessory and installation cost in inventory, the process in 3.3.1 (Stock Entry issue + Job Card + add cost to serial) must be used.
 
 2. **Accessory / configuration cost (management reporting only)**  
-   - **Total Accessory Cost** comes only from the **Vehicle Unit Accessory** child table (see 3.3).  
-   - It is **not** written to the Stock Ledger. So the **accounting** inventory value for the serial number does **not** include accessory cost unless you reflect it via a **Stock Entry** (or similar) that increases the value of that serial no in the ledger.
+   - **Total Accessory Cost** on Vehicle Unit comes from the **Vehicle Unit Accessory** child table (see 3.3).  
+   - It is **not** written to the Stock Ledger. So the **accounting** inventory value for the serial number includes accessory/installation cost only after the **add cost to serial number** step in 3.3.1 (e.g. a Stock Entry that increases the valuation of that serial no).
 
 **Summary:**
 
@@ -141,8 +173,9 @@ The **inventory cost** shown for a vehicle serial number in the system has two p
 | Add/edit **Vehicle Unit Accessory** rows | **Total Accessory Cost** and **Total Unit Cost** updated on save | No change |
 | Save Vehicle Unit (no SLE change) | **Current Cost** refreshed from latest SLE for that serial + warehouse | No change |
 | Submit **Purchase Receipt** / **Stock Entry** for that serial no | **Current Cost** will update on next Vehicle Unit save (from new SLE) | **valuation_rate** set/updated for that serial no + warehouse |
+| **Stock Entry (add value to serial)** after installation (see 3.3.1) | **Current Cost** will update on next Vehicle Unit save to include accessory + installation cost | **valuation_rate** increased so inventory and COGS reflect full cost |
 
-To have the **GL inventory value** for the serial number include accessory cost, you would need to use ERPNext stock transactions (e.g. Stock Entry that adds value to that serial); the app does not do this automatically when you add accessories on the Vehicle Unit.
+Once the “add cost to serial number” step is done, the vehicle serial’s SLE valuation (and thus **Current Cost** and COGS on sale) includes base cost + accessories issued + installation cost from the Job Card.
 
 ### 3.5 Vehicle Unit cost fields (management reporting)
 
@@ -158,7 +191,10 @@ To have the **GL inventory value** for the serial number include accessory cost,
 | Stage                     | Cost accounting (GL)                    | Vehicle Unit / reporting                    |
 |---------------------------|-----------------------------------------|---------------------------------------------|
 | Purchase Receipt          | Inventory (asset) increased; valuation in SLE | Vehicle Unit: Purchase Receipt, purchase_price |
-| Add accessories/features  | No GL change                            | Vehicle Unit: total_accessory_cost, total_unit_cost (from child table) |
+| Add accessories/features (form only) | No GL change                      | Vehicle Unit: total_accessory_cost, total_unit_cost (from child table) |
+| **Issue accessories** (Stock Entry – Material Issue) | Accessory inventory reduced        | Job Card / Material Request linked; material cost known |
+| **Job Card** (installation) | Installation cost captured (labor/cost) | Linked to Vehicle Unit; installation cost for step below |
+| **Add cost to serial** (Stock Entry that adds value to vehicle serial) | Vehicle serial’s SLE **valuation_rate** increased | **Current Cost** on next Vehicle Unit save includes accessory + installation |
 | Vehicle Unit save         | No GL change                            | Current Cost refreshed from SLE for serial + warehouse |
 | In stock                  | Inventory value in SLE                  | Vehicle Unit: current_cost, total_unit_cost |
 | Delivery Note             | Inventory reduced; valuation from SLE | Vehicle Unit: delivery_note, status = Sold  |
