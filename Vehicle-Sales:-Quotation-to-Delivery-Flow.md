@@ -2,13 +2,13 @@
 
 **Document version:** 1.0  
 **Module:** Vehicle Sales (AutoDS)  
-**Scope:** End-to-end flow from Quotation to Delivery, including cost and revenue accounting.
+**Scope:** End-to-end flow from Quotation to Delivery, including cost and revenue accounting; adding costs on Vehicle Unit (accessories, features, configurations); and how inventory cost is updated for the serial number.
 
 ---
 
 ## 1. Overview
 
-Vehicle sales in AutoDS use standard **ERPNext** transactions (Quotation → Sales Order → Delivery Note → Sales Invoice), with custom **Vehicle Sales** fields and **Vehicle Unit** linking for tracking and reporting. Accounting for **cost** (inventory, COGS) and **revenue** (sales income) follows ERPNext’s stock and accounts logic; Vehicle Unit cost fields support **management reporting** and reconciliation.
+Vehicle sales in AutoDS use standard **ERPNext** transactions (Quotation → Sales Order → Delivery Note → Sales Invoice), with custom **Vehicle Sales** fields and **Vehicle Unit** linking for tracking and reporting. Accounting for **cost** (inventory, COGS) and **revenue** (sales income) follows ERPNext’s stock and accounts logic; Vehicle Unit cost fields support **management reporting** and reconciliation. You can add costs on a **Vehicle Unit** via the **Configurations & Accessories** tab (accessories, optional fittings, configurations); the serial number’s **inventory cost** in the ledger is updated only from **Stock Ledger Entry** (e.g. Purchase Receipt, Stock Entry), not from adding those accessory rows.
 
 ---
 
@@ -92,7 +92,59 @@ So the **link from transaction to Vehicle Unit** is established at **Delivery No
   - **Credit:** Stock / Inventory (asset) — value from Stock Ledger at time of delivery/sale
 - **Valuation method** (FIFO, Moving Average, etc.) is per Item/Company; vehicle cost in GL is therefore driven by **Stock Ledger**, not by Vehicle Unit’s **Current Cost** or **Total Unit Cost**.
 
-### 3.3 Vehicle Unit cost fields (management reporting)
+### 3.3 Adding costs on Vehicle Unit (accessories, features, configurations)
+
+Vehicle Unit has a **Configurations & Accessories** tab with a child table **Vehicle Unit Accessory**. Use it to record accessories, optional fittings, and configurations fitted to that specific unit. This drives **Total Accessory Cost** and **Total Unit Cost** on the Vehicle Unit.
+
+**Child table fields (Vehicle Unit Accessory):**
+
+| Field | Description |
+|-------|-------------|
+| **Accessory** | Link to **Vehicle Accessory** (master: code, name, item, default price, installation cost). |
+| **Item** | Fetched from Vehicle Accessory; links to the stock/sales Item. |
+| **Type** | Accessory / Configuration / Optional Fitting. |
+| **Qty** | Quantity (default 1). |
+| **Unit Cost** | Cost per unit; defaults from Vehicle Accessory **Default Price** if left blank. |
+| **Installation Cost** | One-time installation cost; defaults from Vehicle Accessory **Installation Cost** if left blank. |
+| **Total Cost** | Read-only: **(Unit Cost × Qty) + Installation Cost** (calculated on validate). |
+
+**Behaviour:**
+
+- When you select an **Accessory**, **Unit Cost** and **Installation Cost** default from **Vehicle Accessory** (default_price, installation_cost); you can override them per row.
+- **Total Cost** is set automatically on save (see `VehicleUnitAccessory.set_total_cost()`).
+- **Vehicle Unit** then:
+  - **Total Accessory / Config Cost** = sum of all child **Vehicle Unit Accessory** `total_cost`.
+  - **Total Unit Cost** = **Current Cost** (from Stock Ledger, see below) + **Total Accessory / Config Cost**.
+
+So adding rows in **Configurations & Accessories** increases the unit’s **total cost for reporting**; it does **not** by itself change the serial number’s value in the **Stock Ledger** (see next subsection).
+
+### 3.4 How inventory cost is updated for that serial number
+
+The **inventory cost** shown for a vehicle serial number in the system has two parts:
+
+1. **Current Cost (inventory valuation from ERPNext)**  
+   - Sourced only from **Stock Ledger Entry** (SLE).  
+   - On every **Vehicle Unit save**, `VehicleUnit.update_current_cost()` runs:
+     - It looks up the latest **Stock Ledger Entry** for that **Code** (serial no) + **Warehouse** and reads **valuation_rate**.
+     - **Current Cost** on Vehicle Unit is set to that `valuation_rate`.
+     - If there is no SLE for that serial no + warehouse, **Current Cost** falls back to **Purchase Price** (e.g. from Purchase Receipt or manual).
+   - So the **serial number’s inventory value** in the GL is updated only by **stock transactions** that create or update SLEs: **Purchase Receipt**, **Stock Entry** (Material Receipt, Repack, etc.). Adding accessories or features on the Vehicle Unit form does **not** create or change any Stock Ledger Entry for that serial number.
+
+2. **Accessory / configuration cost (management reporting only)**  
+   - **Total Accessory Cost** comes only from the **Vehicle Unit Accessory** child table (see 3.3).  
+   - It is **not** written to the Stock Ledger. So the **accounting** inventory value for the serial number does **not** include accessory cost unless you reflect it via a **Stock Entry** (or similar) that increases the value of that serial no in the ledger.
+
+**Summary:**
+
+| What you do | Effect on Vehicle Unit | Effect on Stock Ledger (serial no) |
+|-------------|-------------------------|-------------------------------------|
+| Add/edit **Vehicle Unit Accessory** rows | **Total Accessory Cost** and **Total Unit Cost** updated on save | No change |
+| Save Vehicle Unit (no SLE change) | **Current Cost** refreshed from latest SLE for that serial + warehouse | No change |
+| Submit **Purchase Receipt** / **Stock Entry** for that serial no | **Current Cost** will update on next Vehicle Unit save (from new SLE) | **valuation_rate** set/updated for that serial no + warehouse |
+
+To have the **GL inventory value** for the serial number include accessory cost, you would need to use ERPNext stock transactions (e.g. Stock Entry that adds value to that serial); the app does not do this automatically when you add accessories on the Vehicle Unit.
+
+### 3.5 Vehicle Unit cost fields (management reporting)
 
 - **Total Accessory / Config Cost:** Sum of **Vehicle Unit Accessory** `total_cost` (accessories/configurations fitted to the unit).
 - **Total Unit Cost:** **Current Cost** (from Stock Ledger) + **Total Accessory / Config Cost**.
@@ -101,14 +153,16 @@ So the **link from transaction to Vehicle Unit** is established at **Delivery No
   - **Vehicle Sales Summary** (e.g. total unit cost vs revenue)
   - Internal cost and margin analysis
 
-### 3.4 Where cost appears in the flow
+### 3.6 Where cost appears in the flow
 
-| Stage            | Cost accounting (GL)                    | Vehicle Unit / reporting                    |
-|------------------|-----------------------------------------|---------------------------------------------|
-| Purchase Receipt | Inventory (asset) increased; valuation in SLE | Vehicle Unit: Purchase Receipt, purchase_price |
-| In stock         | Inventory value in SLE                  | Vehicle Unit: current_cost, total_unit_cost |
-| Delivery Note    | Inventory reduced; valuation from SLE   | Vehicle Unit: delivery_note, status = Sold  |
-| Sales Invoice    | COGS (expense) posted from SLE valuation| Vehicle Unit: sales_invoice                 |
+| Stage                     | Cost accounting (GL)                    | Vehicle Unit / reporting                    |
+|---------------------------|-----------------------------------------|---------------------------------------------|
+| Purchase Receipt          | Inventory (asset) increased; valuation in SLE | Vehicle Unit: Purchase Receipt, purchase_price |
+| Add accessories/features  | No GL change                            | Vehicle Unit: total_accessory_cost, total_unit_cost (from child table) |
+| Vehicle Unit save         | No GL change                            | Current Cost refreshed from SLE for serial + warehouse |
+| In stock                  | Inventory value in SLE                  | Vehicle Unit: current_cost, total_unit_cost |
+| Delivery Note             | Inventory reduced; valuation from SLE | Vehicle Unit: delivery_note, status = Sold  |
+| Sales Invoice             | COGS (expense) posted from SLE valuation| Vehicle Unit: sales_invoice                 |
 
 ---
 
